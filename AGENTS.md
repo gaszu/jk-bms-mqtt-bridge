@@ -79,6 +79,14 @@ with exclusive ownership (not added implicitly to passive reader).
   Distinguish automated/synthetic results and successful live hardware test.
 - Never commit secrets, local config, logs or private raw packet dumps; never
   log private frames. Preserve .gitignore/.dockerignore and manifest validation.
+- Release gate: check current version in HA config, runtime, package/lock,
+  manifest, README, technical docs, NOTICE, summary and full changelogs.
+  Older versions must appear only in history/evidence. Verify all relative
+  and repository documentation links, official references, approved GASZU
+  icon/logo, original license and attribution, concise HA display, and
+  exact clean commit with successful CI. Release notes must describe only
+  tested functionality and known limits; pin the tag to that commit, never
+  force a tag or imply unverified hardware certification.
 - No release or live changes without Adam's explicit approval. Install/update
   only from the verified commit of this repo; for private sources use local
   addon copy or authorized access, not credentials in URLs. No deleting

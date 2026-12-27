@@ -52,3 +52,37 @@ test('hardware guide is linked and documents receive-only configuration',()=>{
     assert.match(svg,/A2 → A\+ \(RJ45 pin 2\)/);
     assert.match(svg,/B2 → B− \(RJ45 pin 1\)/);
 });
+
+test('release documentation markers and internal links match the current version',()=>{
+    const root=path.resolve(__dirname,'..');
+    const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+    const version=require('../package.json').version;
+    const prefix='https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/';
+    for(const f of ['README.md','NOTICE.md','CHANGELOG.md','docs/TECHNICAL.md','docs/CHANGELOG.md'])
+        assert.ok(read(f).includes(version),f+' lacks current version');
+    assert.match(read('config.yaml'),new RegExp('^version: '+version.replaceAll('.','\\.')+'$','m'));
+    const files=['README.md','DOCS.md','CHANGELOG.md','NOTICE.md','AGENTS.md',
+        'docs/TECHNICAL.md','docs/HAOS.md','docs/HARDWARE.md','docs/CHANGELOG.md'];
+    const githubHeading=s=>s.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,'').replaceAll(' ','-');
+    for(const f of files){
+        const source=read(f);
+        for(const m of source.matchAll(/\]\(([^\s)]+)\)/g)){
+            let target=m[1],loc=path.dirname(f);
+            if(target.startsWith(prefix)){target=target.slice(prefix.length);loc='';}
+            else if(/^https?:\/\//.test(target))continue; // external references checked in release review
+            const [file,fragment]=target.split('#');
+            const local=file ? path.normalize(path.join(loc,file)) : f;
+            assert.ok(fs.existsSync(path.join(root,local)),f+' has broken link: '+target);
+            if(fragment){
+                const headings=[...read(local).matchAll(/^#{1,6}\s+(.+)$/gm)].map(x=>githubHeading(x[1]));
+                assert.ok(headings.includes(decodeURIComponent(fragment)),f+' has broken anchor: '+target);
+            }
+        }
+    }
+    const crypto=require('node:crypto');
+    const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex');
+    assert.equal(hash('artwork/icon.svg'),'a7c1d000036cb26e21572c5a7808e05659916b3d6f637021ad19d974a82ff0d5');
+    assert.equal(hash('icon.png'),'03c12f18257d61575f66fd20a4ad0c29c22a5f583e1c46bb9f3f19beb2a9a034');
+    assert.match(read('LICENSE'),/PolyForm Noncommercial License 1\.0\.0/);
+    assert.match(read('NOTICE.md'),/Jean-Luc Martinelli/);
+});

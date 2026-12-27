@@ -2,6 +2,11 @@
 
 ## 1.0.0
 
+### Documentation revision 2
+
+- Verify release documentation links, version markers and unchanged GASZU
+  branding/licensing as part of the release gate. No runtime changes.
+
 ### Documentation revision 1
 
 - Added hardware installation guide: verified wiring reference, isolated passive
