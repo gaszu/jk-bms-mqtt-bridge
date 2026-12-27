@@ -1,6 +1,6 @@
 # GASZU – JK-BMS MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 0.1.5-gaszu.1.
+Independent Community-only bridge, currently 0.1.6-gaszu.1.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream
@@ -36,7 +36,7 @@ with exclusive ownership (not added implicitly to passive reader).
   broker, HA and per-BMS freshness diagnostics, no silent fallback to zero
   or stale data. Document limits explicitly; avoid
   comments that merely repeat the next instruction.
-- Maintain README as the authoritative technical description: architecture
+- Maintain docs/TECHNICAL.md as the authoritative technical description: architecture
   diagram and responsibilities, current frame rules, exact options,
   fields/topics/units and identity, hardware models and evidence (verified
   separately from planned), failure/availability semantics and limits,
@@ -52,7 +52,11 @@ with exclusive ownership (not added implicitly to passive reader).
   EMS green gradient (#206a5a → #12453e), border #69bda6,
   text #e0fff3 and gold laurel across our applications. Retain editable
   SVGs in artwork/ and render PNG exports at the documented dimensions.
-- Add-on DOCS must explain setup and point to README. Keep docs, code,
+- Keep the Store description, README.md, DOCS.md and CHANGELOG.md concise
+  and user-facing. Use absolute GitHub documentation links in HA UI, no
+  long release lists or duplicated detailed field tables. Full setup and
+  migration instructions live in docs/HAOS.md; preserve complete version
+  history in docs/CHANGELOG.md. Keep docs, code,
   manifests and CI synchronized in the same commit, never only in chat.
 
 ## Versions and validation

@@ -1,6 +1,6 @@
 # Attribution and boundaries
 
-GASZU – JK-BMS MQTT Bridge, development version 0.1.5-gaszu.1.
+GASZU – JK-BMS MQTT Bridge, development version 0.1.6-gaszu.1.
 
 Copyright notices and the noncommercial license of the original project are preserved.
 Protocol knowledge, checksum/ACK layout, public community frame field mapping and

@@ -1,60 +1,6 @@
 # Changelog
 
-## 0.1.5-gaszu.1 — development branding
+## 0.1.6-gaszu.1
 
-- GASZU – JK-BMS MQTT Bridge app/repository display name, original 128×128
-  universal GASZU victory-laurel icon and 250×100 logo; public repository
-  Store-installation documentation.
-- Preserve slug, options, MQTT topics, unique IDs and receive-only runtime.
-
-## 0.1.4-gaszu.1 — development communication diagnostics
-
-- Independent HA birth/will, MQTT LWT, gateway state and per-BMS
-  diagnostic identities, reason, last valid DATA timestamp and age. Clear
-  diagnostic availability on restart; unknown HA status is not offline.
-- Preserve all telemetry topics and IDs. Never publish fake zero/stale
-  fallback as fresh; invalid frames without proven identity stay unattributed.
-- Rate-limit repeated connection error logs and bound TCP retry backoff.
-- Loopback tests HA birth/will, invalid frame, four addressed BMS, isolated
-  freshness, TCP and broker reconnect and zero transmitted gateway bytes.
-- Clarify local app mount variants. No live update automatic.
-
-## 0.1.3-gaszu.1 — development documentation
-
-- Full technical PL/EN architecture, module boundaries, precise protocol,
-  hardware scope, MQTT mappings, configuration, migration/rollback and
-  verified-source HAOS installation plan.
-- Add-on documentation and source comments explain passive limits,
-  identity, checksum/field semantics, freshness and lifecycle decisions.
-- Development standards enforce docs/code/manifest synchronization;
-  regression verifies that all current decoded fields are documented.
-- No runtime functionality change except displayed version; no HA deployment.
-
-## 0.1.2-gaszu.1 — development HAOS candidate
-
-- Fully qualified base image accepted by the Supervisor build schema.
-- Explicit experimental/manual-start candidate; no ports, host network,
-  elevated privileges, mounts or BMS command option.
-- Authentic pinned Home Assistant Supervisor schema/default-option tests
-  and built container startup/shutdown smoke check, no actual HAOS access.
-- Bound MQTT shutdown even if pending acknowledgements stall.
-
-## 0.1.1-gaszu.1 — development integrity
-
-- Exclude private local options, logs, .env and key material from Docker
-  context and Git.
-- Verify automatically enumerated package and Git tracked files, including
-  rejecting accidentally tracked private files. Preserve prior per-file
-  version for unchanged files.
-- Negative tests cover extra root files, local files and tracked overrides.
-
-## 0.1.0-gaszu.1 — development (2026-12-27)
-
-- Standalone passive TCP reader with strict 308-byte addressed reply gate,
-  bounded framing and per-connection context.
-- Basic telemetry from the reference community DATA layout and separate
-  MQTT Discovery identities. Optional explicit legacy topic migration.
-- MQTT availability, automatic reconnect, fresh DATA requirement.
-- Minimal HA add-on candidate and standalone Node/Docker configuration;
-  no Node-RED runtime or Premium code.
-- Synthetic protocol regressions and real loopback CLI/MQTT test.
+- Krótszy opis i komunikat aktualizacji w Home Assistant. Bez zmian mechanizmu odczytu.
+- [Pełny opis zmian / Full changelog](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/CHANGELOG.md#016-gaszu1--documentation-presentation)
