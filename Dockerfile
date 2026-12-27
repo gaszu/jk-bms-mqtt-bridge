@@ -1,4 +1,4 @@
-ARG BUILD_FROM=node:24.24.0-alpine
+ARG BUILD_FROM=docker.io/library/node:24.24.0-alpine
 FROM ${BUILD_FROM} AS build
 WORKDIR /bridge
 COPY . .

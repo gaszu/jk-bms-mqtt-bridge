@@ -1,6 +1,6 @@
 # Attribution and boundaries
 
-JK-BMS Passive MQTT Bridge, development version 0.1.1-gaszu.1.
+JK-BMS Passive MQTT Bridge, development version 0.1.2-gaszu.1.
 
 Copyright notices and the noncommercial license of the original project are preserved.
 Protocol knowledge, checksum/ACK layout, public community frame field mapping and

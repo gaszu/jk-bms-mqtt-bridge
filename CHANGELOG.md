@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2-gaszu.1 — development HAOS candidate
+
+- Fully qualified base image accepted by the Supervisor build schema.
+- Explicit experimental/manual-start candidate; no ports, host network,
+  elevated privileges, mounts or BMS command option.
+- Authentic pinned Home Assistant Supervisor schema/default-option tests
+  and built container startup/shutdown smoke check, no actual HAOS access.
+- Bound MQTT shutdown even if pending acknowledgements stall.
+
 ## 0.1.1-gaszu.1 — development integrity
 
 - Exclude private local options, logs, .env and key material from Docker

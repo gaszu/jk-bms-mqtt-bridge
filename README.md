@@ -1,5 +1,5 @@
 # JK-BMS Passive MQTT Bridge
-**0.1.1-gaszu.1 — development / non-commercial**
+**0.1.2-gaszu.1 — development / non-commercial**
 
 Repository project: jk-bms-mqtt-bridge-rs485-wired.
 
@@ -116,7 +116,8 @@ JKBMS_CONFIG=/path/to/private-options.json npm start
 The HA add-on candidate metadata is `config.yaml` (new slug
 `jk_bms_passive_mqtt_bridge`); Supervisor reads its options at
 `/data/options.json`. This is a new installation, not an upgrade of
-SmartPhoton. Build and live Supervisor install still need validation.
+SmartPhoton. The candidate is explicitly experimental and defaults to
+manual startup during validation. No live Supervisor install has taken place.
 The repository is currently private; an HA supervisor without repository access cannot install it directly. No production repository/release is published yet.
 For Docker use the supplied Dockerfile and mount a private JSON options
 file read-only to `/data/options.json`. Example configuration:
@@ -162,8 +163,11 @@ the current addon and live installations are untouched.
 - Real local CLI process, real MQTT.js client, only simulated TCP gateway
   and MQTT protocol server on 127.0.0.1; verifies telemetry/discovery,
   no outgoing gateway bytes, reconnects and retained availability reset.
-- **Not** verified against physical batteries, live HA, or a full broker
-  and Supervisor installation. Alarm frame decoding is not included in this minimal version. No claim of support across all JK models,
+- CI validates app, build, repository metadata and default options against
+  the official pinned Home Assistant Supervisor 2026.12.4 schema, plus
+  an isolated container start/stop smoke test with no network.
+- **Not** verified against physical batteries, live HA, a full broker
+  or an actual Supervisor installation. Alarm frame decoding is not included in this minimal version. No claim of support across all JK models,
   firmware variants or serial transports.
 
 Future optional control must be a separate explicitly configured component

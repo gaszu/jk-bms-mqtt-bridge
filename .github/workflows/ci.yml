@@ -29,5 +29,26 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
+      - name: Validate official Supervisor schemas (isolated)
+        run: |
+          docker run --rm --network none --read-only \
+            -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/bridge:ro" \
+            --entrypoint python3 ghcr.io/home-assistant/amd64-hassio-supervisor:2026.12.4 \
+            /bridge/test/haos-schema.py
       - name: Validate amd64 and arm64 container images (no publication)
         run: docker buildx build --platform linux/amd64,linux/arm64 --output=type=cacheonly .
+      - name: Verify add-on image starts from options.json and stops gracefully
+        run: |
+          set -euo pipefail
+          docker buildx build --platform linux/amd64 --load -t jkbms-bridge-ci .
+          trap 'docker rm -f jkbms-bridge-ci >/dev/null 2>&1 || true' EXIT
+          docker run -d --name jkbms-bridge-ci --network none \
+            -v "$PWD/example-config.json:/data/options.json:ro" jkbms-bridge-ci
+          for i in {1..20}; do
+            if docker logs jkbms-bridge-ci 2>&1 | grep -q 'JK-BMS passive MQTT bridge'; then break; fi
+            sleep 0.5
+          done
+          docker logs jkbms-bridge-ci 2>&1 | grep 'JK-BMS passive MQTT bridge'
+          test "$(docker inspect --format '{{.State.Running}}' jkbms-bridge-ci)" = true
+          docker stop --time 5 jkbms-bridge-ci
+          test "$(docker inspect --format '{{.State.ExitCode}}' jkbms-bridge-ci)" = 0

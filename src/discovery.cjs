@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '0.1.1-gaszu.1';
+const VERSION = '0.1.2-gaszu.1';
 const bmsString = address => address === 0 ? 'master' : String(address);
 function identity(cfg, address) {
     const id = 'BMS_' + bmsString(address);

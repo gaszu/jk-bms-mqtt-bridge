@@ -140,10 +140,15 @@ function runBridge(cfg, mqtt, log = console.log) {
         offlineAll();
         return new Promise(resolve => {
             if (!mqtt.connected) { mqtt.end(true); resolve(); return; }
-            const fallback = setTimeout(() => {mqtt.end(true); resolve();},2000);
-            mqtt.publish(bridgeStatus,'offline',{retain:true,qos:1},()=>{
-                clearTimeout(fallback);
-                mqtt.end(false,{},resolve);
+            // Keep the timeout active through end(): a broker might ACK our
+            // last will override yet stall an earlier QoS acknowledgement.
+            let finished=false;
+            const finish=()=>{if(!finished){finished=true;clearTimeout(fallback);resolve();}};
+            const fallback=setTimeout(()=>{mqtt.end(true);finish();},2000);
+            mqtt.publish(bridgeStatus,'offline',{retain:true,qos:1},err=>{
+                if(finished)return;
+                if(err){mqtt.end(true);finish();}
+                else mqtt.end(false,{},finish);
             });
         });
     }

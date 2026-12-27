@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1-gaszu.1",
+  "version": "0.1.2-gaszu.1",
   "reference": "f6214023c96432ecdbb22f24d72671a8aa71d858",
   "files": {
     ".dockerignore": {
@@ -7,20 +7,20 @@
       "sha256": "fbab04dcfe386d26180b159e8f7d5c37439494f84404f6c75ba56412e36b7e0f"
     },
     ".github/workflows/ci.yml": {
-      "version": "0.1.0-gaszu.1",
-      "sha256": "bcb5584a4f7551e460f0518a34d634edd529bc66d7d2a3735d0610a7e26df9e8"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "73956e40e082cd981c894036cacb524f02753695c76d51fd663a8141ddc8bb88"
     },
     ".gitignore": {
       "version": "0.1.1-gaszu.1",
       "sha256": "8a3a286227173ab1c12107cfed4981030ecc29b6da9ef1125c24491f2e303113"
     },
     "AGENTS.md": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "9f4265aa86725043644e89a9ed94868b5a4a117971a95b5e7edbd6e604600a63"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "2e5e668917865bbcd2009ad5026c8f2b841665c8b0c5a964e1152f870e35484e"
     },
     "CHANGELOG.md": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "b131fd9ac3e819f6d5bca1349c454884f9ca209b9a3b90edc9acbc5c6c30c5d6"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "bd19bc56b7f5e05d257bb4344697203cd90f3c33487ebbcdcbeab019880974b9"
     },
     "COMMERCIAL_LICENSE.md": {
       "version": "0.1.0-gaszu.1",
@@ -31,8 +31,8 @@
       "sha256": "d5c6815e7a9f9b5f4001ca9a6a4fc51ca340dccce80c4a557178cc716bcc5a71"
     },
     "Dockerfile": {
-      "version": "0.1.0-gaszu.1",
-      "sha256": "0e9dfc03472fbfa9b2a599d5a6ba92aacc7d467e214d32b27aba71e47d0e3111"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "e5d02128d798b42c1ca7e7934f0755df93e08a60064b0bac9e9f2e4f0341347d"
     },
     "LICENSE": {
       "version": "0.1.0-gaszu.1",
@@ -43,52 +43,52 @@
       "sha256": "216a08123d2d85ff4c37bddab71b6a37ec126e59aa9d0dc68b6d24af0005d26e"
     },
     "NOTICE.md": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "e45bcf768f9686c350ca1f764053de824cdc9612cda2edb2a0f86e89c19bfa7b"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "d625fad2c159e81bc6c1e55fac839a70dcc88a3563a00714ce8bbb39f69739cc"
     },
     "PREMIUM_LICENSE.md": {
       "version": "0.1.0-gaszu.1",
       "sha256": "a3cb6e2eb964de5daa4ecb25c2bf975faa41f493be79bfe109cf67bedb090d57"
     },
     "README.md": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "4be0c9c196ffcfea39f368c8830706e59c3fcbdaf0e7ed315b729b68b980762b"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "d6a96aad849f4ec61c37cbdb8e03995ff082276d7007abf3470b7fb26ee79f4b"
     },
     "build.yaml": {
-      "version": "0.1.0-gaszu.1",
-      "sha256": "68b3089496c7b058bfc2434575b3eec8d69f9b60295f63031d23214d5bfcf012"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "6e6fa0da61a0ec2f057edc5dcf25e99038cc1b15b43d11575bb8861ac5638ea6"
     },
     "config.yaml": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "5e658705fbfe5f45f4f31c6ff62e71752a9dbf2b9cbfd1871e09b6e94bb443b4"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "6d15bbf0bd5f17f1921f1a9b4f0e1ac75c3de18faa00ffcb1059bc33bdbe13f5"
     },
     "example-config.json": {
       "version": "0.1.0-gaszu.1",
       "sha256": "d6591495e4d1b589c831a163152df5dea69e2a8cb313281a701392ec5d0bca5f"
     },
     "package-lock.json": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "311d03c22ab9d21c418418f62c057ae5e1cf4ce5a4b1f554054eb6e6aba72d86"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "cd0a8878561f19580db0619b41c3217b3af6d3082fd707a5d50cb5593490d053"
     },
     "package.json": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "6238546026e1b080f29a00c8106e679846b6e7896f7cc3d3f1d8fd776dd3dda7"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "7f40f7f6355b709e48ab0069de574854d6dc9bd5f8320d207bc24b00d5f2a900"
     },
     "repository.yaml": {
       "version": "0.1.0-gaszu.1",
       "sha256": "cb9f88541f49fd132c41ef4fc0d6613749081ebadb757e0195f3df382cb18986"
     },
     "src/bridge.cjs": {
-      "version": "0.1.0-gaszu.1",
-      "sha256": "5d52ebd5f49baf08f1ec1dfdb74b2c2b9c62bda140b728cc49acf5a416279315"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "c5879663603689a2ae55acf0e14ea2fca3b8419213e68123e3bbcc5f001c406e"
     },
     "src/config.cjs": {
       "version": "0.1.0-gaszu.1",
       "sha256": "9620fcc5a419533260ae0a2e409d45f120e73c3fc2ef0fa1d5d13e4073642d12"
     },
     "src/discovery.cjs": {
-      "version": "0.1.1-gaszu.1",
-      "sha256": "46eb8898537ea4310fa3a847aab22c2125a22b021644242c041050a42792128e"
+      "version": "0.1.2-gaszu.1",
+      "sha256": "ad6528d436137cabb31e734613b76ce4d2630f5c03a25f0317b980369088133c"
     },
     "src/main.cjs": {
       "version": "0.1.0-gaszu.1",
@@ -105,6 +105,10 @@
     "test/fixtures.cjs": {
       "version": "0.1.0-gaszu.1",
       "sha256": "a12bcd64bef3b6ecb5a9d8e22bd9a6ed99f9da09f991d55751784c2bc72e0b50"
+    },
+    "test/haos-schema.py": {
+      "version": "0.1.2-gaszu.1",
+      "sha256": "c680610709555cd58fdd0bd43db120df2de2509e787e6a71e5fb6ce61594d632"
     },
     "test/integrity.test.cjs": {
       "version": "0.1.1-gaszu.1",
