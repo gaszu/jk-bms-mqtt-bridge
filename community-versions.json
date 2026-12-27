@@ -16,8 +16,8 @@
     },
     "AGENTS.md": {
       "version": "1.0.0",
-      "documentation_revision": 2,
-      "sha256": "fa936f6db761ff0d645ba83a879783065022034ee715e930954a30ce18fb57d4"
+      "documentation_revision": 3,
+      "sha256": "13912bd7bd06910c5f7672cddecda3bea30a064f05752e05cb17003d27cbd93a"
     },
     "CHANGELOG.md": {
       "version": "1.0.0",
@@ -53,8 +53,8 @@
     },
     "README.md": {
       "version": "1.0.0",
-      "documentation_revision": 1,
-      "sha256": "ceb5d7cb472b58a116aff0801c6e003d97f7b1c88b964baa26abca9f9ac1ffa4"
+      "documentation_revision": 3,
+      "sha256": "a83147432a4e695fb5520a92954d85dd3c7208760f20761b78f19535d2d2e6e2"
     },
     "artwork/icon.svg": {
       "version": "0.1.5-gaszu.1",
@@ -74,8 +74,8 @@
     },
     "docs/CHANGELOG.md": {
       "version": "1.0.0",
-      "documentation_revision": 2,
-      "sha256": "04642f170bd5d5258110c0c55acbe1cc0d8eac6ecb1a3c941337eeecd745cfb1"
+      "documentation_revision": 3,
+      "sha256": "720b96d32a9c61c01487ebbd0a756d4c6c83f805ebf5aa6e62164578f0e33016"
     },
     "docs/HAOS.md": {
       "version": "1.0.0",
@@ -151,8 +151,8 @@
     },
     "test/documentation.test.cjs": {
       "version": "1.0.0",
-      "documentation_revision": 2,
-      "sha256": "667bc4cc9552db4519b3bd86b6bec10fd04f98632b3e10c8c24541fd478cf47c"
+      "documentation_revision": 3,
+      "sha256": "46bf9035f5d991555cbf3051b3f483310b5a325c0f4d6850a1b16a8691a7d6cc"
     },
     "test/fixtures.cjs": {
       "version": "0.1.0-gaszu.1",
@@ -175,5 +175,5 @@
       "sha256": "e91cfa7856f2d049c538484a99f65d1726ba0e5b9479d4a68501f018ec4df648"
     }
   },
-  "documentation_revision": 2
+  "documentation_revision": 3
 }

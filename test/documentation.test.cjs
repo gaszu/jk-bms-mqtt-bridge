@@ -86,3 +86,21 @@ test('release documentation markers and internal links match the current version
     assert.match(read('LICENSE'),/PolyForm Noncommercial License 1\.0\.0/);
     assert.match(read('NOTICE.md'),/Jean-Luc Martinelli/);
 });
+
+test('public landing visibly embeds the approved logo and hardware diagram',()=>{
+    const root=path.resolve(__dirname,'..');
+    const readme=fs.readFileSync(path.join(root,'README.md'),'utf8');
+    // Match Markdown image syntax, not ordinary links. Relative targets are
+    // resolved from the README and stored in the repository.
+    const images=[...readme.matchAll(/!\[([^\]]+)\]\(([^\s)]+)\)/g)];
+    assert.equal(images.length,2);
+    assert.deepEqual(images.map(x=>x[2]),['logo.png','docs/hardware-diagram.svg']);
+    for(const text of ['RX-only','308 B','300/310 B','MQTT Discovery','LWT','świeżość','Cztery BMS'])assert.ok(readme.includes(text));
+    for(const [,alt,target] of images){
+        assert.ok(alt.length>8);
+        assert.ok(fs.existsSync(path.join(root,target)));
+    }
+    const crypto=require('node:crypto');
+    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'logo.png'))).digest('hex'),
+        'e0c6a047dfef75c56db426066162467f72359bb2a96888084b4c816f6b601488');
+});

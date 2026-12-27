@@ -54,7 +54,9 @@ with exclusive ownership (not added implicitly to passive reader).
   SVGs in artwork/ and render PNG exports at the documented dimensions.
 - Keep the Store description, README.md, DOCS.md and CHANGELOG.md concise
   and user-facing. Use absolute GitHub documentation links in HA UI, no
-  long release lists or duplicated detailed field tables. Full setup and
+  long release lists or duplicated detailed field tables. The public README
+  must visibly embed the approved logo and current hardware diagram (at most
+  two inline graphics), not merely link to them. Full setup and
   migration instructions live in docs/HAOS.md; preserve complete version
   history in docs/CHANGELOG.md. Keep docs, code,
   manifests and CI synchronized in the same commit, never only in chat.

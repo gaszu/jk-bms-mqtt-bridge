@@ -2,6 +2,12 @@
 
 ## 1.0.0
 
+### Documentation revision 3
+
+- Show the GASZU logo and passive hardware wiring diagram inline on the
+  GitHub landing page, with a concise list of the implemented features.
+  Product, existing v1.0.0 tag and release unchanged.
+
 ### Documentation revision 2
 
 - Verify release documentation links, version markers and unchanged GASZU
