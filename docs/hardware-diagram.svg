@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="570" viewBox="0 0 1040 570" role="img" aria-labelledby="title description">
+  <title id="title">GASZU passive JK-BMS bridge, RS485-2 and Home Assistant</title>
+  <desc id="description">An existing YamBMS master and JK-BMS devices communicate on RS485-2. An isolated Waveshare receiver listens through A2 and B2 only. Raw TCP connects to GASZU bridge, then MQTT broker and Home Assistant.</desc>
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#206a5a"/><stop offset="1" stop-color="#12453e"/></linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#d3f06b"/></marker>
+    <style>
+      text {font-family:DejaVu Sans,Arial,sans-serif;fill:#e0fff3}
+      .label {font-size:17px;font-weight:bold}
+      .small {font-size:13px}
+      .node {fill:url(#card);stroke:#69bda6;stroke-width:2}
+      .bus-a {fill:none;stroke:#e1b645;stroke-width:4;stroke-linecap:round}
+      .bus-b {fill:none;stroke:#69bda6;stroke-width:4;stroke-linecap:round}
+      .stream {fill:none;stroke:#d3f06b;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1038" height="568" rx="24" fill="#141d24" stroke="#394852"/>
+  <text x="35" y="42" font-size="24" font-weight="bold">GASZU · JK-BMS MQTT Bridge</text>
+  <text x="35" y="69" font-size="15" fill="#a5ffe0">Pasywny podsłuch / Passive receiver · RS485-2</text>
+
+  <rect class="node" x="35" y="102" width="185" height="72" rx="8"/>
+  <text class="label" x="127" y="130" text-anchor="middle">YamBMS</text>
+  <text class="small" x="127" y="151" text-anchor="middle">Master RS485-2</text>
+  <rect class="node" x="280" y="102" width="185" height="72" rx="8"/>
+  <text class="label" x="372" y="130" text-anchor="middle">JK-BMS #1</text>
+  <text class="small" x="372" y="151" text-anchor="middle">RS485-2</text>
+  <rect class="node" x="525" y="102" width="185" height="72" rx="8"/>
+  <text class="label" x="617" y="130" text-anchor="middle">JK-BMS #2</text>
+  <text class="small" x="617" y="151" text-anchor="middle">RS485-2</text>
+  <rect class="node" x="775" y="102" width="230" height="72" rx="8"/>
+  <text class="label" x="890" y="130" text-anchor="middle">JK-BMS #n</text>
+  <text class="small" x="890" y="151" text-anchor="middle">RS485-2</text>
+
+  <!-- Existing multidrop bus: two continuous conductors, all devices attached. -->
+  <path class="bus-a" d="M117 174V197H878V174 M362 174V197 M607 174V197"/>
+  <path class="bus-b" d="M137 174V215H898V174 M382 174V215 M627 174V215"/>
+  <text class="small" x="35" y="202" fill="#e1b645">A2</text>
+  <text class="small" x="35" y="220" fill="#69bda6">B2</text>
+  <circle cx="489" cy="197" r="5" fill="#e1b645"/><circle cx="509" cy="215" r="5" fill="#69bda6"/>
+  <!-- The branch is receive-only; there is no arrow toward the bus. -->
+  <path class="bus-a" d="M489 197V276"/><path class="bus-b" d="M509 215V276"/>
+  <text class="small" x="277" y="249">A2 → A+ (RJ45 pin 2)</text>
+  <text class="small" x="529" y="249">B2 → B− (RJ45 pin 1)</text>
+  <rect class="node" x="310" y="276" width="380" height="107" rx="8"/>
+  <text class="label" x="500" y="305" text-anchor="middle">Waveshare ESP32-S3-RS485-CAN</text>
+  <text class="small" x="500" y="328" text-anchor="middle">RX GPIO18 · DE/RE GPIO21 LOW · TX not configured</text>
+  <text class="small" x="500" y="349" text-anchor="middle">115200 baud · 8N1 · 4096 B RX</text>
+  <text class="small" x="500" y="369" text-anchor="middle">Separate supply 7–36 V DC or USB-C 5 V</text>
+
+  <path class="stream" d="M500 383V415"/>
+  <text class="small" x="517" y="405">Wi-Fi, raw TCP :502 · one client</text>
+  <rect class="node" x="310" y="415" width="380" height="62" rx="8"/>
+  <text class="label" x="500" y="441" text-anchor="middle">GASZU – JK-BMS MQTT Bridge</text>
+  <text class="small" x="500" y="461" text-anchor="middle">CRC + address validation · decode · MQTT Discovery</text>
+  <path class="stream" d="M310 446H245"/>
+  <rect class="node" x="35" y="415" width="210" height="62" rx="8"/>
+  <text class="label" x="140" y="441" text-anchor="middle">MQTT broker</text>
+  <text class="small" x="140" y="461" text-anchor="middle">State + availability</text>
+  <path class="stream" d="M140 477V514H791V477"/>
+  <rect class="node" x="755" y="415" width="250" height="62" rx="8"/>
+  <text class="label" x="880" y="441" text-anchor="middle">Home Assistant</text>
+  <text class="small" x="880" y="461" text-anchor="middle">MQTT entities</text>
+  <text class="small" x="35" y="549" fill="#e1b645">Verify BMS revision and pinout. No BMS commands. Raw TCP has no authentication/encryption.</text>
+</svg>

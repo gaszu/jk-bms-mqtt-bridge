@@ -6,6 +6,8 @@ encje do natywnej integracji MQTT Home Assistant. Nie wysyła komend do BMS.
 YamBMS pozostaje istniejącym masterem. Nie jest to integracja HACS,
 nie wymaga Node-RED, dashboardu ani aktywacji.
 
+[Schemat sprzętu, przewody i przykład YAML](HARDWARE.md).
+
 ## Pierwsze uruchomienie
 
 Dodatek eksperymentalny (manual start). Nie uruchamiaj równolegle z

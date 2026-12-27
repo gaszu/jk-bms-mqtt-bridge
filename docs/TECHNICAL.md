@@ -126,10 +126,12 @@ rzeczywistej próbki i dowodu jednoznacznego przypisania tożsamości.
 
 ## Sprzęt i topologia
 
+[Sprawdzony przykład podłączenia, schemat i YAML Waveshare ESP32-S3-RS485-CAN](HARDWARE.md).
+
 | Rozwiązanie | Stan wsparcia |
 |---|---|
 | JK-BMS z ruchem RS485 odpowiadającym opisowi 308 B, 1–16 cel | Protokół i decoder przetestowane syntetycznie; Potwierdzona pierwsza instalacja HAOS z czterema JK-BMS; pełna kwalifikacja sprzętowa nadal przed nami. |
-| [Waveshare ESP32-S3-RS485-CAN](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN) z firmware pasywnego sniffera | Takie urządzenie jest używane w dotychczasowym, osobnym rozwiązaniu; naszego nowego mostka nie przetestowano na nim jeszcze. Moduł ma izolowany RS485; nie mylić firmware pasywnego z dwukierunkowym demo producenta. |
+| [Waveshare ESP32-S3-RS485-CAN](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN) z firmware pasywnego sniffera | Wykorzystane w działającej pierwszej instalacji z czterema BMS; szersza kwalifikacja innych rewizji przed nami. Moduł ma izolowany RS485; nie mylić firmware pasywnego z dwukierunkowym demo producenta. |
 | [Waveshare RS485 TO ETH](https://www.waveshare.com/rs485-to-eth.htm) | Potencjalny sprzęt z transparentnym TCP Server. Niezweryfikowana współpraca z nowym mostkiem; wymaga sprawdzenia trybu odbioru i elektryki. |
 | Inny transparentny gateway RS485/TCP | Potencjalny, jeżeli daje cały niezmieniony strumień binarny i nie konkuruje z masterem. |
 | Bezpośredni USB-RS485, UDP, Modbus TCP, CAN, BLE, active polling | Poza aktualną implementacją. Nie są wymogiem obecnej topologii. |

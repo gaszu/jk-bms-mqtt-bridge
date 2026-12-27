@@ -65,7 +65,13 @@ with exclusive ownership (not added implicitly to passive reader).
   constants, HA config, package lock and manifest. Changed source/config/test/
   documentation files receive new individual versions and SHA-256; unchanged
   files retain their last version, including old pre-1.0.0 `-gaszu.N`
-  history. Never auto-update digest during builds.
+  history. Never auto-update digest during builds. Explicitly approved
+  documentation-only follow-up on an already validated product version
+  may keep its product version: record the numbered documentation revision
+  in docs/CHANGELOG.md and community-versions.json, and a revision marker
+  on every changed documentation/test file. Runtime/config/package stay
+  byte-identical; verify all files and local tests before push, then CI
+  before deployment.
 - Run `npm run verify` and `npm test`; real entrypoint loopback, actual
   pinned Supervisor schema and amd64/arm64 build + container smoke must pass.
   For a new supported frame/hardware profile, add reproducible tests and

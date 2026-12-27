@@ -2,6 +2,12 @@
 
 ## 1.0.0
 
+### Documentation revision 1
+
+- Added hardware installation guide: verified wiring reference, isolated passive
+  Waveshare receiver, sanitized ESPHome settings, raw TCP limits and diagram.
+- Product version unchanged; documentation revision only.
+
 - Adopt plain semantic version numbers from 1.0.0; preserve previous development
   version labels and unchanged per-file provenance.
 - Earlier live HAOS test with four JK-BMS devices succeeded; broader hardware
