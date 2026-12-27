@@ -18,6 +18,14 @@ function configuration(raw) {
         throw new Error('bridge_id: lowercase letters, digits, underscore/hyphen, 1–31 characters');
     if (typeof mqtt_discovery_prefix !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(mqtt_discovery_prefix))
         throw new Error('mqtt_discovery_prefix: one valid MQTT topic component');
+    // HA status is a birth/will topic, not a heartbeat. Existing clients
+    // retain the discovery-prefix default; an explicit topic permits HA
+    // installations that configure a different birth/will topic.
+    if (raw.ha_status_topic !== undefined && raw.ha_status_topic !== null && typeof raw.ha_status_topic !== 'string')
+        throw new Error('ha_status_topic: valid plain MQTT topic required');
+    const ha_status_topic = raw.ha_status_topic || mqtt_discovery_prefix + '/status';
+    if (typeof ha_status_topic !== 'string' || /[+#\u0000- ]/.test(ha_status_topic) ||
+        ha_status_topic.length > 255 || ha_status_topic.startsWith('jkbms_bridge/') || ha_status_topic.startsWith('BMS_')) throw new Error('ha_status_topic: valid plain MQTT topic required');
     const cell_count = raw.cell_count ?? 16;
     if (!Number.isInteger(cell_count) || cell_count < 1 || cell_count > 16) throw new Error('cell_count must be 1–16');
     const offline_seconds = raw.offline_seconds ?? 90;
@@ -31,7 +39,7 @@ function configuration(raw) {
     return {
         gateway: endpoint(raw.gateway_ip_port, 'gateway_ip_port'),
         mqtt: endpoint(raw.mqttadresse_port, 'mqttadresse_port'),
-        bridge_id, mqtt_discovery_prefix, cell_count, offline_seconds,
+        bridge_id, mqtt_discovery_prefix, ha_status_topic, cell_count, offline_seconds,
         legacy_ids: raw.legacy_ids === true,
         mqtt_tls: raw.mqtt_tls === true,
         mqttuser: typeof raw.mqttuser === 'string' && raw.mqttuser ? raw.mqttuser : undefined,

@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const { frame,poll }=require('./fixtures.cjs');
 const { Framer, inspect, decodeData, crc16, sum8 }=require('../src/protocol.cjs');
-const { identity,discovery }=require('../src/discovery.cjs');
+const { identity,discovery,diagnosticDiscovery }=require('../src/discovery.cjs');
 const { configuration }=require('../src/config.cjs');
 const cfg=opts=>configuration({gateway_ip_port:'127.0.0.1:502',mqttadresse_port:'127.0.0.1:1883',...opts});
 
@@ -81,4 +81,18 @@ test('only passive configuration, bounds, and valid endpoints',()=>{
         assert.throws(()=>cfg(options));
     assert.equal(cfg({gateway_ip_port:'[::1]:502'}).gateway.host,'::1');
     assert.equal(cfg({legacy_ids:true}).legacy_ids,true);
+});
+
+test('diagnostic identities are isolated, bridge MQTT LWT remains visible, custom birth topic valid',()=>{
+    const normal=cfg(), d=diagnosticDiscovery(normal,null,'mqtt_connected','MQTT','mqtt');
+    assert.equal(d.config.state_topic,'jkbms_bridge/local/availability');
+    assert.ok(!('availability' in d.config));assert.equal(d.config.payload_off,'offline');
+    const b=diagnosticDiscovery(normal,2,'last_data_age','Age','age');
+    assert.equal(b.config.state_topic,'jkbms_bridge/local/BMS_2/diagnostics/last_data_age');
+    assert.equal(b.config.unit_of_measurement,'s');
+    assert.notEqual(b.config.unique_id,diagnosticDiscovery(normal,3,'last_data_age','Age','age').config.unique_id);
+    assert.ok(b.config.availability.some(a=>a.topic.endsWith('/diagnostics/seen')));
+    assert.equal(cfg({mqtt_discovery_prefix:'test'}).ha_status_topic,'test/status');
+    assert.equal(cfg({ha_status_topic:'custom/home/status'}).ha_status_topic,'custom/home/status');
+    for(const bad of ['ha/#','ha/+','has space','jkbms_bridge/local/availability','BMS_1/status',true]) assert.throws(()=>cfg({ha_status_topic:bad}));
 });

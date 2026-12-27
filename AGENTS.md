@@ -1,6 +1,6 @@
 # JK-BMS Passive MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 0.1.3-gaszu.1.
+Independent Community-only bridge, currently 0.1.4-gaszu.1.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream
@@ -31,7 +31,10 @@ with exclusive ownership (not added implicitly to passive reader).
 - Meaningful comments are mandatory **in code** for non-obvious rules:
   framing and CRC coverage, address/ACK integrity, scaling/units and offsets,
   source of fields, timeouts/validity, session lifecycle, MQTT availability,
-  and why unsupported data is omitted. Document limits explicitly; avoid
+  and why unsupported data is omitted. Document HA birth/will as a status
+  signal, not a heartbeat; unknown differs from offline. Separate gateway,
+  broker, HA and per-BMS freshness diagnostics, no silent fallback to zero
+  or stale data. Document limits explicitly; avoid
   comments that merely repeat the next instruction.
 - Maintain README as the authoritative technical description: architecture
   diagram and responsibilities, current frame rules, exact options,

@@ -8,5 +8,6 @@
   "mqtt_discovery_prefix": "homeassistant",
   "cell_count": 16,
   "offline_seconds": 90,
-  "legacy_ids": false
+  "legacy_ids": false,
+  "ha_status_topic": ""
 }

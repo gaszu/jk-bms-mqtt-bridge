@@ -17,6 +17,7 @@ dotychczasowym publisherem na tym samym gateway/brokerze. Sprawdź:
 - `mqtt_tls`: zgodnie z konfiguracją brokera.
 - `bridge_id`: stabilne, unikalne oznaczenie magistrali (np. local).
 - `mqtt_discovery_prefix`: zgodnie z HA (domyślnie homeassistant).
+- `ha_status_topic`: opcjonalny topic birth/will HA, zwykle pozostaw pusty.
 - `cell_count`: 1–16, zastępowane przez zwalidowane SETUP.
 - `offline_seconds`: limit świeżości, domyślnie 90 s.
 - `legacy_ids`: false podczas pierwszego testu, true tylko przy świadomej
@@ -27,6 +28,11 @@ Po uruchomieniu log powinien pokazać połączenie gateway. Sprawdź po 60 s
 nie modyfikuj sprzętu i adresów na próbę. W natywnej integracji MQTT powinny
 pojawić się urządzenia o nazwach `JK-BMS <bridge_id> <adres>` i encje tylko po
 zwalidowanych danych. Porównaj niezależnie pomiary i działanie YamBMS.
+
+Urządzenie diagnostyczne JK-BMS bridge <bridge_id> pokazuje osobno stan MQTT,
+HA online/offline/unknown, połączenie gateway, przyczynę oraz czas i wiek
+DATA. Brak komunikatu HA oznacza unknown; utrata świeżości oznacza
+niedostępność encji, nie podstawienie zera lub poprzedniego pomiaru.
 
 **Nie odinstalowuj starego dodatku przed zakończeniem testów.** W razie
 problemu zatrzymaj nowy mostek i uruchom poprzedni działający monitoring.

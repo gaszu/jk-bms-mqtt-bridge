@@ -1,6 +1,6 @@
 # JK-BMS Passive MQTT Bridge
 
-**0.1.3-gaszu.1 · Community · wersja rozwojowa / development**
+**0.1.4-gaszu.1 · Community · wersja rozwojowa / development**
 
 [English overview](#english-overview) · [Schemat](#architektura) ·
 [Konfiguracja](#konfiguracja) · [Encje](#telemetria-i-encje-mqtt) ·
@@ -160,6 +160,7 @@ niezaszyfrowanego portu TCP sniffera w Internecie.
 | `mqtt_tls` | false | True wybiera MQTT over TLS i standardową weryfikację certyfikatu; podaj odpowiadający port brokera. |
 | `bridge_id` | `local` | Stabilny, unikalny identyfikator magistrali i klienta MQTT; 1–31 znaków, małe litery, cyfry, `_`, `-`; pierwszy znak alfanumeryczny. Nie zmieniaj bez migracji. |
 | `mqtt_discovery_prefix` | `homeassistant` | Musi odpowiadać ustawieniu MQTT Discovery HA; jeden segment tematu z liter, cyfr, `_`, `-`. |
+| `ha_status_topic` | puste → `<mqtt_discovery_prefix>/status` | Topic birth/will HA, jeśli skonfigurowano inny niż standardowy. Wyłącznie literalny topic bez wildcardów, nie własna przestrzeń mostka. |
 | `cell_count` | 16 | Fallback 1–16, do momentu poprawnego adresowanego SETUP per BMS w tej sesji. |
 | `offline_seconds` | 90 | 10–3600 s: limit braku danych z BMS, timeout ciszy TCP oraz `expire_after` encji. |
 | `legacy_ids` | false | Jawna migracja do kompatybilnych identyfikatorów starego dodatku na jednej magistrali; nie używać równolegle ze starym publisherem. |
@@ -254,11 +255,11 @@ pierwszej poprawnej ramce DATA danego adresu. Dostępność globalna oznacza
 gotowość MQTT mostka, a per-BMS aktualną telemetrię. Discovery i availability
 QoS1, retained; pomiary QoS0, **bez retain**, żeby restart HA/brokera nie
 odtwarzał starych pomiarów jako świeżych. Birth MQTT
-`<mqtt_discovery_prefix>/status=online` od HA czyści cache discovery,
+`<ha_status_topic>=online` (domyślnie `homeassistant/status`) od HA czyści cache discovery,
 następna poprawna DATA ponawia deklarację. To jedyna subskrypcja.
 
 Rozłączenie TCP ustawia wykryte urządzenia offline, odrzuca kontekst ramki
-i liczbę cel z SETUP; reconnect po 2 s. Brak bajtów przez
+i liczbę cel z SETUP; reconnect od 2 s z ograniczonym backoff do 30 s przy kolejnych nieudanych próbach. Jedna sesja i jeden timer, bez kolejki prób. Brak bajtów przez
 `offline_seconds` zamyka socket i ponawia połączenie. Każdy BMS może
 wygasnąć niezależnie, nawet gdy inny nadal wysyła poprawne dane. MQTT
 reconnect wymaga nowej ramki DATA; LWT global offline przy awarii procesu.
@@ -270,7 +271,31 @@ Co 60 s logowana jest skumulowana diagnostyka `bytes`, `validData`,
 `setup_address_mismatch`, `unsupported_300`, `unsupported_310`,
 `unsupported_other_length`, `unsupported_cell_count`, `short_candidate`,
 `buffer_limit`. Sam przyrost `bytes` nie oznacza poprawnej telemetrii.
-Nie logujemy treści ramek, sekretów ani pełnych zrzutów urządzeń.
+Nie logujemy treści ramek, sekretów ani pełnych zrzutów urządzeń. Powtarzające
+się błędy połączenia logujemy maksymalnie co minutę per rodzaj błędu.
+
+### Diagnostyka połączenia HA – bridge – gateway
+
+Osobne encje diagnostyczne (bez zmiany istniejących identyfikatorów pomiarów):
+
+| Encja (przykład `bridge_id=local`) | Znaczenie |
+|---|---|
+| `binary_sensor.jkbms_local_bridge_diag_mqtt_connected` | Gotowość połączenia publikującego MQTT (global online/offline, LWT). Jeżeli padnie sam broker, natywna integracja MQTT HA oznacza encje jako niedostępne; nie ma alternatywnej drogi alarmu przez niedostępny broker. |
+| `sensor.jkbms_local_bridge_diag_ha_status` | `online`, `offline` albo `unknown`, na podstawie odebranego komunikatu HA na jego topic birth/will. Brak retained status = unknown, nie automatycznie offline. |
+| `sensor.jkbms_local_bridge_diag_ha_signal_received` | Timestamp odebrania ostatniego statusu HA (także retained); unknown przed pierwszym sygnałem. To nie jest cykliczny heartbeat ani czas faktycznej awarii HA. |
+| `sensor.jkbms_local_bridge_diag_gateway_status` | TCP: connecting, connected lub disconnected, niezależnie od HA i MQTT. |
+| `sensor.jkbms_local_bridge_diag_reason` | Ludzki opis, np. HA status unknown, brak świeżych danych, gateway rozłączony, ostatni odrzut CRC lub niewspierany format; liczba BMS ze świeżymi danymi. |
+| `sensor.jkbms_local_bridge_diag_last_data_at`, `sensor.jkbms_local_bridge_diag_last_data_age` | Rzeczywisty czas i wiek ostatniej zwalidowanej DATA dla wszystkich adresów; niedostępne przed pierwszą poprawną ramką. |
+| `sensor.jkbms_local_bms_1_diag_reason`, `sensor.jkbms_local_bms_1_diag_last_data_at`, `sensor.jkbms_local_bms_1_diag_last_data_age` | Przyczyna stanu, czas i wiek ostatniej zwalidowanej DATA konkretnego adresu. Dostępne diagnostycznie nawet przy braku świeżej telemetrii. Powstają tylko po poprawnie rozpoznanym BMS, nie na podstawie uszkodzonej ramki. |
+
+Aktualizacja diagnostyki przy zmianach stanu i co 10 s; wiek jest w sekundach,
+a znaczniki czasu ISO-8601 UTC. To nie fikcyjne pomiary: nie wysyłamy 0 ani
+poprzedniego pomiaru jako zastępstwa brakującej/nieważnej DATA. Stan BMS
+unavailable po utracie gateway lub timeout, niezależnie od pozostałych BMS.
+Błędnej ramki bez wiarygodnej tożsamości nie przypisujemy do konkretnego
+magazynu: log i opis mostka pokazują przyczynę, pomiar wygasa normalnie.
+Osobne retained deklaracje i dostępność diagnostyczna są resetowane przed
+global online, żeby stare znaczniki czasu nie wyglądały na świeże po restarcie.
 
 ## Instalacja i migracja HAOS
 
@@ -308,8 +333,11 @@ kontrolowanego lokalnego add-on z przypiętego commitu.
    naszym jednym źródłem kodu; lokalna kopia ma być identyczna ze sprawdzonym
    commitem, a nie osobno poprawianą wersją.
 2. Przenieś ten eksport przez dozwolony lokalny dostęp do HAOS, rozpakowując
-   do nowego folderu `/addons/jk_bms_passive_mqtt_bridge/` (nie nadpisuj
-   folderu starego add-on). Powinien zawierać własne `config.yaml`,
+   do nowego folderu udostępnianego jako
+   `/local_apps/jk_bms_passive_mqtt_bridge/` (w starszym HAOS/SSH alias
+   `/addons/jk_bms_passive_mqtt_bridge/`; sprawdź istniejący mount). Nie
+   dubluj instalacji w obu ścieżkach i nie nadpisuj
+   folderu starego add-on. Powinien zawierać własne `config.yaml`,
    `build.yaml` i Dockerfile. Zobacz
    [oficjalny opis lokalnych app](https://developers.home-assistant.io/docs/apps/tutorial/).
    Odśwież sklep aplikacji Supervisora, zainstaluj lokalnego kandydata,
@@ -406,7 +434,9 @@ automatycznie z brokera.
 - Realny proces Node.js oraz realna MQTT.js działają na symulatorach
   TCP i MQTT wyłącznie po 127.0.0.1. Weryfikujemy transport, publikację
   discovery/state, brak bajtów wysyłanych do gateway, reconnect TCP/MQTT
-  i dostępność; to nadal nie są fizyczne magazyny ani pełny broker.
+  i dostępność, sygnały HA offline/rebirth, cztery poprawne adresy i
+  niezależne wygaśnięcie jednego BMS przy ruchu drugiego. To nadal nie są
+  fizyczne magazyny ani pełny broker.
 - CI instaluje lockfile, sprawdza manifest, uruchamia testy, waliduje
   app/build/repository/options oficjalnym obrazem Home Assistant
   Supervisor 2026.12.4, buduje amd64/arm64 i sprawdza start/stop obrazu z

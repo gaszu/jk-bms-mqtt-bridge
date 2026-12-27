@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.4-gaszu.1 — development communication diagnostics
+
+- Independent HA birth/will, MQTT LWT, gateway state and per-BMS
+  diagnostic identities, reason, last valid DATA timestamp and age. Clear
+  diagnostic availability on restart; unknown HA status is not offline.
+- Preserve all telemetry topics and IDs. Never publish fake zero/stale
+  fallback as fresh; invalid frames without proven identity stay unattributed.
+- Rate-limit repeated connection error logs and bound TCP retry backoff.
+- Loopback tests HA birth/will, invalid frame, four addressed BMS, isolated
+  freshness, TCP and broker reconnect and zero transmitted gateway bytes.
+- Clarify local app mount variants. No live update automatic.
+
 ## 0.1.3-gaszu.1 — development documentation
 
 - Full technical PL/EN architecture, module boundaries, precise protocol,

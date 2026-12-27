@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '0.1.3-gaszu.1';
+const VERSION = '0.1.4-gaszu.1';
 // 'master' is only the legacy MQTT label for explicit address 0. It is
 // not evidence of a master JK module in a YamBMS installation.
 const bmsString = address => address === 0 ? 'master' : String(address);
@@ -55,4 +55,52 @@ function discovery(cfg, address, key) {
     config.expire_after = cfg.offline_seconds;
     return { topic: cfg.mqtt_discovery_prefix + '/' + domain + '/' + objectId + '/config', config };
 }
-module.exports = { identity, discovery, VERSION };
+// Diagnostics use new isolated identifiers; attaching per-address diagnostics
+// to the same BMS device does not change any existing telemetry topic/ID.
+// Diagnostics stay visible when BMS telemetry goes offline, but only after
+// the BMS was actually identified in this process.
+function diagnosticIdentity(cfg, address) {
+    const bridge = 'jkbms_bridge/' + cfg.bridge_id;
+    if (address === null) return {
+        base: bridge + '/diagnostics', prefix: 'jkbms_' + cfg.bridge_id + '_bridge',
+        deviceID: 'jkbms_' + cfg.bridge_id + '_bridge',
+        deviceName: 'JK-BMS bridge ' + cfg.bridge_id,
+        bridgeStatus: bridge + '/availability'
+    };
+    const x = identity(cfg, address);
+    return {
+        base: bridge + '/BMS_' + bmsString(address) + '/diagnostics',
+        prefix: 'jkbms_' + cfg.bridge_id + '_bms_' + bmsString(address),
+        deviceID: x.deviceID, deviceName: x.deviceName, bridgeStatus: x.bridgeStatus
+    };
+}
+function diagnosticDiscovery(cfg, address, key, label, kind = 'text') {
+    const x = diagnosticIdentity(cfg, address);
+    const binary = kind === 'mqtt';
+    const domain = binary ? 'binary_sensor' : 'sensor';
+    const objectId = x.prefix + '_diag_' + key;
+    const config = {
+        name: label, unique_id: objectId, object_id: objectId,
+        default_entity_id: domain + '.' + objectId, entity_category:'diagnostic',
+        state_topic: binary ? x.bridgeStatus : x.base + '/' + key,
+        device:{identifiers:[x.deviceID], name:x.deviceName, manufacturer:'JK-BMS',
+            model:'JK-BMS RS485 (passive)', sw_version:VERSION}
+    };
+    if (binary) {
+        // This entity reads LWT directly. Gating it on that same topic would
+        // hide the explicit offline state it is meant to communicate.
+        config.payload_on = 'online';
+        config.payload_off = 'offline';
+        config.device_class = 'connectivity';
+    } else {
+        config.availability = [{topic:x.bridgeStatus}];
+        if (address !== null) config.availability.push({topic:x.base + '/seen'});
+        if (address === null && ['timestamp','age'].includes(kind))
+            config.availability.push({topic:x.base + '/data_seen'});
+        config.availability_mode = 'all';
+        if (kind === 'timestamp') config.device_class = 'timestamp';
+        if (kind === 'age') config.unit_of_measurement = 's';
+    }
+    return { topic:cfg.mqtt_discovery_prefix + '/' + domain + '/' + objectId + '/config', config };
+}
+module.exports = { identity, discovery, diagnosticIdentity, diagnosticDiscovery, VERSION };
