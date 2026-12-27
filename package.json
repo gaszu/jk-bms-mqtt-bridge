@@ -1,0 +1,24 @@
+{
+  "name": "jkbms-passive-mqtt-bridge",
+  "version": "0.1.0-gaszu.1",
+  "private": true,
+  "description": "Passive JK-BMS RS485/TCP to Home Assistant MQTT",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "src/main.cjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.cjs",
+    "test": "node --test test/*.test.cjs",
+    "verify": "node verify.cjs"
+  },
+  "dependencies": {
+    "mqtt": "5.15.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaszu/jk-bms-mqtt-bridge.git"
+  },
+  "homepage": "https://github.com/gaszu/jk-bms-mqtt-bridge"
+}

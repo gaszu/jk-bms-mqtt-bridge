@@ -1,0 +1,12 @@
+{
+  "gateway_ip_port": "192.0.2.10:502",
+  "mqttadresse_port": "core-mosquitto.local.hass.io:1883",
+  "mqttuser": "",
+  "mqttpass": "",
+  "mqtt_tls": false,
+  "bridge_id": "local",
+  "mqtt_discovery_prefix": "homeassistant",
+  "cell_count": 16,
+  "offline_seconds": 90,
+  "legacy_ids": false
+}

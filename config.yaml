@@ -1,0 +1,33 @@
+name: JK-BMS Passive MQTT Bridge
+version: 0.1.0-gaszu.1
+slug: jk_bms_passive_mqtt_bridge
+description: Read-only raw RS485/TCP to Home Assistant MQTT Discovery (Community)
+url: https://github.com/gaszu/jk-bms-mqtt-bridge
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+options:
+  gateway_ip_port: "192.0.2.10:502"
+  mqttadresse_port: "core-mosquitto.local.hass.io:1883"
+  mqttuser: ""
+  mqttpass: ""
+  mqtt_tls: false
+  bridge_id: local
+  mqtt_discovery_prefix: homeassistant
+  cell_count: 16
+  offline_seconds: 90
+  legacy_ids: false
+schema:
+  gateway_ip_port: str
+  mqttadresse_port: str
+  mqttuser: str?
+  mqttpass: password?
+  mqtt_tls: bool
+  bridge_id: str
+  mqtt_discovery_prefix: str
+  cell_count: int(1,16)
+  offline_seconds: int(10,3600)
+  legacy_ids: bool
