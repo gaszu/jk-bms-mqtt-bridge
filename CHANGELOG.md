@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1-gaszu.1 — development integrity
+
+- Exclude private local options, logs, .env and key material from Docker
+  context and Git.
+- Verify automatically enumerated package and Git tracked files, including
+  rejecting accidentally tracked private files. Preserve prior per-file
+  version for unchanged files.
+- Negative tests cover extra root files, local files and tracked overrides.
+
 ## 0.1.0-gaszu.1 — development (2026-12-27)
 
 - Standalone passive TCP reader with strict 308-byte addressed reply gate,

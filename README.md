@@ -1,5 +1,5 @@
 # JK-BMS Passive MQTT Bridge
-**0.1.0-gaszu.1 — development / non-commercial**
+**0.1.1-gaszu.1 — development / non-commercial**
 
 Repository project: jk-bms-mqtt-bridge-rs485-wired.
 
@@ -43,7 +43,7 @@ existing RS485 master (e.g. YamBMS) <--> JK-BMS #1, #2, ...
   **unsupported**, not as proven invalid protocol variants. No address is
   guessed from a preceding poll, neighbouring BMS or fixed slave list.
   A field layout supporting >16 cells is outside the initial scope.
-- Current/fault/temperature readings use the reference community DATA field
+- Current and temperature readings use the reference community DATA field
   offsets and scaling. Coverage: pack voltage, signed current, BMS-reported
   power, SOC/SOH, remaining and nominal capacity, cycle count/capacity,
   runtime, MOS and four temperature channels, balance current, read-only
@@ -163,7 +163,7 @@ the current addon and live installations are untouched.
   and MQTT protocol server on 127.0.0.1; verifies telemetry/discovery,
   no outgoing gateway bytes, reconnects and retained availability reset.
 - **Not** verified against physical batteries, live HA, or a full broker
-  and Supervisor installation. No claim of support across all JK models,
+  and Supervisor installation. Alarm frame decoding is not included in this minimal version. No claim of support across all JK models,
   firmware variants or serial transports.
 
 Future optional control must be a separate explicitly configured component

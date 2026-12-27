@@ -1,6 +1,6 @@
 # JK-BMS Passive MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 0.1.0-gaszu.1. The original
+Independent Community-only bridge, currently 0.1.1-gaszu.1. The original
 legacy fork is a reference, not a runtime dependency. Preserve LICENSE,
 licensing notices, upstream attribution and source history of the fork.
 Do not copy or modify Premium assets, paid features, activation, licence

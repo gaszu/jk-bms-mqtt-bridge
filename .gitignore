@@ -2,3 +2,10 @@ node_modules/
 options.json
 *.local.json
 *.log
+.env
+.env.*
+secrets/
+*.pem
+*.key
+*.pfx
+*.p12
