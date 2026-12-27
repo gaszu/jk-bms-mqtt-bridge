@@ -1,6 +1,6 @@
 # GASZU – JK-BMS MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 0.1.6-gaszu.1.
+Independent Community-only bridge, currently 1.0.0.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream
@@ -61,10 +61,11 @@ with exclusive ownership (not added implicitly to passive reader).
 
 ## Versions and validation
 
-- Every change: update project version `x.y.z-gaszu.N`, CHANGELOG, version
+- Every change: update project version `x.y.z` (plain semantic version, without suffix), CHANGELOG, version
   constants, HA config, package lock and manifest. Changed source/config/test/
   documentation files receive new individual versions and SHA-256; unchanged
-  files retain their last version. Never auto-update digest during builds.
+  files retain their last version, including old pre-1.0.0 `-gaszu.N`
+  history. Never auto-update digest during builds.
 - Run `npm run verify` and `npm test`; real entrypoint loopback, actual
   pinned Supervisor schema and amd64/arm64 build + container smoke must pass.
   For a new supported frame/hardware profile, add reproducible tests and

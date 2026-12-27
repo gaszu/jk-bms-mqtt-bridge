@@ -34,6 +34,7 @@ test('HA descriptions are short and full documentation is maintained on GitHub',
     }
     const history=read('docs/CHANGELOG.md');
     for(const patch of [0,1,2,3,4,5,6])assert.ok(history.includes('0.1.'+patch+'-gaszu.1'));
+    assert.ok(history.includes('## 1.0.0'));
     assert.ok(read('docs/HAOS.md').includes('ha_status_topic'));
     assert.ok(read('docs/TECHNICAL.md').includes('## Architektura'));
 });

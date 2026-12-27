@@ -9,16 +9,19 @@ const pkg=require('./package.json');
 const { VERSION }=require('./src/discovery.cjs');
 
 const versionTuple=s=>{
-    const m=/^(\d+)\.(\d+)\.(\d+)-gaszu\.(\d+)$/.exec(s);
+    // Accept historical development labels without renumbering unchanged files.
+    // A plain release follows its same-core development version in SemVer order.
+    const m=/^(\d+)\.(\d+)\.(\d+)(?:-gaszu\.(\d+))?$/.exec(s);
     if(!m)throw new Error('Unsupported file version: '+s);
-    return m.slice(1).map(Number);
+    return [...m.slice(1,4).map(Number),m[4]===undefined?1:0,Number(m[4]||0)];
 };
 const laterThan=(a,b)=>{
     const x=versionTuple(a),y=versionTuple(b);
     const i=x.findIndex((v,j)=>v!==y[j]);
     return i!==-1 && x[i]>y[i];
 };
-if(manifest.version!==pkg.version || VERSION!==pkg.version ||
+if(!/^\d+\.\d+\.\d+$/.test(pkg.version) || manifest.version!==pkg.version || VERSION!==pkg.version ||
+    require("./package-lock.json").version!==pkg.version || require("./package-lock.json").packages[""].version!==pkg.version ||
     !fs.readFileSync(path.join(root,'config.yaml'),'utf8').includes('version: '+pkg.version+'\n'))
     throw new Error('Version mismatch in runtime, add-on or manifest');
 

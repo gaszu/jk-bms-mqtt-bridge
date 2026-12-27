@@ -1,5 +1,14 @@
 # Full changelog
 
+## 1.0.0
+
+- Adopt plain semantic version numbers from 1.0.0; preserve previous development
+  version labels and unchanged per-file provenance.
+- Earlier live HAOS test with four JK-BMS devices succeeded; broader hardware
+  qualification is pending. Passive reception only, 308-byte addressed frames,
+  same MQTT identities and configuration. 300/310-byte variants are not decoded.
+- No change to logic, app slug, options or branding.
+
 ## 0.1.6-gaszu.1 — documentation presentation
 
 - Short store intro, HA documentation and update summary.

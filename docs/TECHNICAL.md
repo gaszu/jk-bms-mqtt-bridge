@@ -2,7 +2,7 @@
 
 ![GASZU – JK-BMS MQTT Bridge](../logo.png)
 
-**0.1.6-gaszu.1 · Community · wersja rozwojowa / development**
+**1.0.0 · Community**
 
 [English overview](#english-overview) · [Schemat](#architektura) ·
 [Konfiguracja](#konfiguracja) · [Encje](#telemetria-i-encje-mqtt) ·
@@ -128,7 +128,7 @@ rzeczywistej próbki i dowodu jednoznacznego przypisania tożsamości.
 
 | Rozwiązanie | Stan wsparcia |
 |---|---|
-| JK-BMS z ruchem RS485 odpowiadającym opisowi 308 B, 1–16 cel | Protokół i decoder przetestowane syntetycznie; 0.1.5 działa w pierwszej instalacji HAOS, pełna kwalifikacja sprzętowa nadal przed nami. |
+| JK-BMS z ruchem RS485 odpowiadającym opisowi 308 B, 1–16 cel | Protokół i decoder przetestowane syntetycznie; Potwierdzona pierwsza instalacja HAOS z czterema JK-BMS; pełna kwalifikacja sprzętowa nadal przed nami. |
 | [Waveshare ESP32-S3-RS485-CAN](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN) z firmware pasywnego sniffera | Takie urządzenie jest używane w dotychczasowym, osobnym rozwiązaniu; naszego nowego mostka nie przetestowano na nim jeszcze. Moduł ma izolowany RS485; nie mylić firmware pasywnego z dwukierunkowym demo producenta. |
 | [Waveshare RS485 TO ETH](https://www.waveshare.com/rs485-to-eth.htm) | Potencjalny sprzęt z transparentnym TCP Server. Niezweryfikowana współpraca z nowym mostkiem; wymaga sprawdzenia trybu odbioru i elektryki. |
 | Inny transparentny gateway RS485/TCP | Potencjalny, jeżeli daje cały niezmieniony strumień binarny i nie konkuruje z masterem. |
@@ -424,7 +424,8 @@ automatycznie z brokera.
 
 ## Rozwój i walidacja
 
-- Każda wersja ma numer `x.y.z-gaszu.N` oraz wpis CHANGELOG. Zmienione
+- Od 1.0.0 każda wersja ma zwykły numer SemVer `x.y.z`, bez dopisku,
+  oraz wpis CHANGELOG. Historia `-gaszu.N` zachowana. Zmienione
   pliki otrzymują własny numer wersji i SHA-256 w
   `community-versions.json`; niezmienione zachowują poprzedni numer.
   `npm run verify` sprawdza każdą ścieżkę, hash, bieżącą wersję i indeks Git
@@ -448,9 +449,10 @@ automatycznie z brokera.
 - Stan bazowy przed wydaniem dokumentacji: 0.1.2-gaszu.1, commit
   [51daf251](https://github.com/gaszu/jk-bms-mqtt-bridge/commit/51daf25140eb6663c56f0635a49cf7f77da137c6),
   [CI zakończone sukcesem](https://github.com/gaszu/jk-bms-mqtt-bridge/actions/runs/52178905192).
-  Stan aktualnego commitu sprawdzamy w Actions. Pierwsza instalacja HAOS 0.1.5 została uruchomiona. Nie oznacza to
+  Stan aktualnego commitu sprawdzamy w Actions. Potwierdzono działanie wcześniejszych wersji w jednej rzeczywistej
+  instalacji Home Assistant z czterema JK-BMS. Nie oznacza to
   kwalifikacji wszystkich fizycznych BMS, bramek, brokerów, modeli i firmware.
-- Następne etapy: kontrolowany test realnej instalacji, weryfikacja rzeczywistych
+- Następne etapy: dalsze testy na rzeczywistych instalacjach, weryfikacja
   profili i pomiarów, a dopiero później rozszerzenie dekodowania lub dodatkowego
   sprzętu w osobnych modułach. Każdy nowy profil potrzebuje udokumentowanej
   próbki i dowodu tożsamości. Komentarze w źródłach wyjaśniają decyzje
@@ -472,8 +474,8 @@ The public repository is the sole source. Add the repository URL to the
 HAOS Store and select GASZU – JK-BMS MQTT Bridge, or test a pinned, green
 commit as a local HAOS app before retiring either old add-on. MQTT identities remain
 isolated by default; optional migration of matching legacy IDs requires
-an exclusive publisher. A first live HAOS installation of 0.1.5 is operational; broad hardware
-qualification is still pending. CI checks the actual Supervisor schema, loopback process
+an exclusive publisher. A first live HAOS installation with four JK-BMS devices is operational;
+  broad hardware qualification is still pending. CI checks the actual Supervisor schema, loopback process
 and dual-architecture container builds; future control requires a separate,
 explicitly enabled and validated module. Upstream attribution and the
 original noncommercial [license](../LICENSE) are preserved.

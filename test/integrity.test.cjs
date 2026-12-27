@@ -54,3 +54,28 @@ test('manifest detects new root file, ignores only local untracked artifacts, re
     assert.equal(tracked.status,0,tracked.stderr);
     assert.match(check().stderr,/Forbidden tracked local\/private file: options.json/);
 });
+
+test('plain release preserves historical per-file versions and rejects future versions',async t=>{
+    const dir=await fs.mkdtemp(path.join(os.tmpdir(),'bridge-versions-'));
+    t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+    const root=path.resolve(__dirname,'..');
+    const manifest=require('../community-versions.json');
+    for(const file of [...Object.keys(manifest.files),'community-versions.json']){
+        const dest=path.join(dir,file);
+        await fs.mkdir(path.dirname(dest),{recursive:true});
+        await fs.copyFile(path.join(root,file),dest);
+    }
+    const check=()=>spawnSync(process.execPath,['verify.cjs'],{cwd:dir,encoding:'utf8'});
+    assert.equal(check().status,0);
+    const m=JSON.parse(await fs.readFile(path.join(dir,'community-versions.json'),'utf8'));
+    const pkg=require('../package.json');
+    assert.match(pkg.version,/^\d+\.\d+\.\d+$/);
+    const historical=Object.values(m.files).find(x=>x.version.endsWith('-gaszu.1'));
+    assert.ok(historical,'Original development provenance should be retained');
+    m.files['src/protocol.cjs'].version=pkg.version+'-gaszu.1';
+    await fs.writeFile(path.join(dir,'community-versions.json'),JSON.stringify(m));
+    assert.equal(check().status,0);
+    m.files['src/protocol.cjs'].version=(Number(pkg.version.split('.')[0])+1)+'.0.0';
+    await fs.writeFile(path.join(dir,'community-versions.json'),JSON.stringify(m));
+    assert.match(check().stderr,/Future file version: src\/protocol.cjs/);
+});
