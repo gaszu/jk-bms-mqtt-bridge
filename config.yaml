@@ -1,5 +1,5 @@
-name: JK-BMS Passive MQTT Bridge
-version: 0.1.4-gaszu.1
+name: GASZU – JK-BMS MQTT Bridge
+version: 0.1.5-gaszu.1
 slug: jk_bms_passive_mqtt_bridge
 description: Read-only raw RS485/TCP to Home Assistant MQTT Discovery (Community)
 url: https://github.com/gaszu/jk-bms-mqtt-bridge

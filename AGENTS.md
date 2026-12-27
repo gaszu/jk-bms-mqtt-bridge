@@ -1,6 +1,6 @@
-# JK-BMS Passive MQTT Bridge – development rules
+# GASZU – JK-BMS MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 0.1.4-gaszu.1.
+Independent Community-only bridge, currently 0.1.5-gaszu.1.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream
@@ -43,6 +43,15 @@ with exclusive ownership (not added implicitly to passive reader).
   repository install/update path, migration and rollback, licensing and
   roadmap. Include clear Polish documentation and an English shared
   reference/overview where appropriate, no contradictory duplicated tables.
+- Use the display name **GASZU – JK-BMS MQTT Bridge** consistently in HA
+  app/repository metadata and documentation. Do not change the app slug,
+  MQTT identities, package identifier or option keys for branding. Original
+  artwork only; keep `icon.png` (128×128) and `logo.png` (250×100), as required
+  or recommended by [HA developer docs](https://developers.home-assistant.io/docs/apps/presentation/).
+  Preserve the universal original GASZU victory-laurel mark, technical
+  EMS green gradient (#206a5a → #12453e), border #69bda6,
+  text #e0fff3 and gold laurel across our applications. Retain editable
+  SVGs in artwork/ and render PNG exports at the documented dimensions.
 - Add-on DOCS must explain setup and point to README. Keep docs, code,
   manifests and CI synchronized in the same commit, never only in chat.
 

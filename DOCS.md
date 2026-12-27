@@ -1,4 +1,4 @@
-# JK-BMS Passive MQTT Bridge – konfiguracja HAOS
+# GASZU – JK-BMS MQTT Bridge – konfiguracja HAOS
 
 Samodzielny add-on pasywnego odczytu JK-BMS. Odbiera surowy strumień RS485
 przez TCP, dekoduje 308-bajtowe DATA/SETUP z niezależnym ACK, publikuje

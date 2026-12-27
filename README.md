@@ -1,6 +1,8 @@
-# JK-BMS Passive MQTT Bridge
+# GASZU – JK-BMS MQTT Bridge
 
-**0.1.4-gaszu.1 · Community · wersja rozwojowa / development**
+![GASZU – JK-BMS MQTT Bridge](logo.png)
+
+**0.1.5-gaszu.1 · Community · wersja rozwojowa / development**
 
 [English overview](#english-overview) · [Schemat](#architektura) ·
 [Konfiguracja](#konfiguracja) · [Encje](#telemetria-i-encje-mqtt) ·
@@ -307,10 +309,13 @@ uprzywilejowania ani Supervisor API.
 
 ### Instalacja ze źródła naszego GitHuba
 
-Repozytorium jest obecnie prywatne. Supervisor bez autoryzacji repo nie może
-pobrać go anonimowo do sklepu. Nie podawaj tokenów w URL. Publiczną dystrybucję
-lub inną autoryzowaną formę dostępu ustalamy osobno; do tego czasu użyjemy
-kontrolowanego lokalnego add-on z przypiętego commitu.
+Repozytorium jest publiczne, nadal na licencji niekomercyjnej. W HAOS
+wejdź w Ustawienia → Aplikacje → Sklep → Repozytoria, dodaj
+`https://github.com/gaszu/jk-bms-mqtt-bridge`, a następnie wybierz
+**GASZU – JK-BMS MQTT Bridge**. Przed instalacją sprawdź wersję i zielone
+CI. Repo można pobrać anonimowo; nie podawaj tokenów w URL.
+
+Alternatywnie: kontrolowana instalacja lokalnego add-on z przypiętego commitu.
 
 1. Na autoryzowanym komputerze sprawdź, który commit naszego repo ma zielone
    CI i został zatwierdzony do testu. Użyj jego pełnego SHA; nigdy nie instaluj
@@ -343,8 +348,7 @@ kontrolowanego lokalnego add-on z przypiętego commitu.
    Odśwież sklep aplikacji Supervisora, zainstaluj lokalnego kandydata,
    nie uruchamiaj go jeszcze. Wprowadzaj tylko opcje z tabeli, porównane
    z działającą instalacją; sekret brokera pozostaje w opcjach HA.
-3. Jeżeli w przyszłości repo będzie dostępne Supervisorowi, można dodać
-   jego własny URL do sklepu app. Nie wskazujemy repozytorium Jean-Luca ani
+3. W sklepie app używamy wyłącznie własnego publicznego URL. Nie wskazujemy repozytorium Jean-Luca ani
    starego forka jako źródła nowego dodatku. Aktualizacja z naszego źródła
    ma być po zmianie wersji, zielonym CI i akceptacji instalacji.
    W trybie lokalnym następny eksport przygotowujemy z nowego przypiętego
@@ -465,8 +469,9 @@ ACK; 300/310-byte variants are counted but not interpreted. 1–16 cells per
 BMS; addresses 0–15. See the shared [module map](#moduły-źródłowe),
 [configuration table](#konfiguracja), [bilingual field mapping](#telemetria-i-encje-mqtt)
 and [installation/migration/rollback plan](#instalacja-i-migracja-haos).
-The private repository is the sole source: test a pinned, green commit as
-a local HAOS app before retiring either old add-on. MQTT identities remain
+The public repository is the sole source. Add the repository URL to the
+HAOS Store and select GASZU – JK-BMS MQTT Bridge, or test a pinned, green
+commit as a local HAOS app before retiring either old add-on. MQTT identities remain
 isolated by default; optional migration of matching legacy IDs requires
 an exclusive publisher. Physical hardware and live HAOS installation are
 not yet validated. CI checks the actual Supervisor schema, loopback process

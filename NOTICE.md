@@ -1,6 +1,6 @@
 # Attribution and boundaries
 
-JK-BMS Passive MQTT Bridge, development version 0.1.4-gaszu.1.
+GASZU – JK-BMS MQTT Bridge, development version 0.1.5-gaszu.1.
 
 Copyright notices and the noncommercial license of the original project are preserved.
 Protocol knowledge, checksum/ACK layout, public community frame field mapping and
@@ -19,3 +19,6 @@ mechanisms, or any BMS control function. No commercial license is granted.
 The exact original LICENSE and licensing notices are included, unmodified.
 This is a noncommercial community development; a separate commercial
 agreement would be required for professional, installer or business use.
+
+Original GASZU victory-laurel artwork was created for this bridge; no upstream
+Premium or third-party image assets were copied.

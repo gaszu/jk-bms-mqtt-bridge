@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5-gaszu.1 — development branding
+
+- GASZU – JK-BMS MQTT Bridge app/repository display name, original 128×128
+  universal GASZU victory-laurel icon and 250×100 logo; public repository
+  Store-installation documentation.
+- Preserve slug, options, MQTT topics, unique IDs and receive-only runtime.
+
 ## 0.1.4-gaszu.1 — development communication diagnostics
 
 - Independent HA birth/will, MQTT LWT, gateway state and per-BMS
