@@ -56,7 +56,8 @@ with exclusive ownership (not added implicitly to passive reader).
   and user-facing. Use absolute GitHub documentation links in HA UI, no
   long release lists or duplicated detailed field tables. The public README
   must visibly embed the approved logo and current hardware diagram (at most
-  two inline graphics), not merely link to them. Full setup and
+  two inline graphics), not merely link to them. Keep the approved hardware
+  diagram PNG preview and editable SVG together; render PNG from the same SVG. Full setup and
   migration instructions live in docs/HAOS.md; preserve complete version
   history in docs/CHANGELOG.md. Keep docs, code,
   manifests and CI synchronized in the same commit, never only in chat.

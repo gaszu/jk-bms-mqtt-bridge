@@ -16,8 +16,8 @@
     },
     "AGENTS.md": {
       "version": "1.0.0",
-      "documentation_revision": 3,
-      "sha256": "13912bd7bd06910c5f7672cddecda3bea30a064f05752e05cb17003d27cbd93a"
+      "documentation_revision": 4,
+      "sha256": "703161c08d7e98427b54f1d00db666a6d1066107a81e664b09e4a3442531c104"
     },
     "CHANGELOG.md": {
       "version": "1.0.0",
@@ -53,8 +53,8 @@
     },
     "README.md": {
       "version": "1.0.0",
-      "documentation_revision": 3,
-      "sha256": "a83147432a4e695fb5520a92954d85dd3c7208760f20761b78f19535d2d2e6e2"
+      "documentation_revision": 4,
+      "sha256": "af753b5afd2fe5c9a6e0988d711178238acfa8687b17a18bb5dc8792dc31afbf"
     },
     "artwork/icon.svg": {
       "version": "0.1.5-gaszu.1",
@@ -74,8 +74,8 @@
     },
     "docs/CHANGELOG.md": {
       "version": "1.0.0",
-      "documentation_revision": 3,
-      "sha256": "720b96d32a9c61c01487ebbd0a756d4c6c83f805ebf5aa6e62164578f0e33016"
+      "documentation_revision": 4,
+      "sha256": "d590a19ff4ebbfcebcbed225d8798f30eb324515547e53466b47b1f2038ea9af"
     },
     "docs/HAOS.md": {
       "version": "1.0.0",
@@ -91,6 +91,11 @@
       "version": "1.0.0",
       "documentation_revision": 1,
       "sha256": "4c32f4122c6f25e9a3e47ff9793336bdbce82e45c0cfbe7d64d2d3a63b443eb8"
+    },
+    "docs/hardware-diagram.png": {
+      "version": "1.0.0",
+      "documentation_revision": 4,
+      "sha256": "61414d1a7a5bd411d713627b6f8fa5a26ffcaf6fe2885fdf79ed357c9bfb6c8c"
     },
     "docs/hardware-diagram.svg": {
       "version": "1.0.0",
@@ -151,8 +156,8 @@
     },
     "test/documentation.test.cjs": {
       "version": "1.0.0",
-      "documentation_revision": 3,
-      "sha256": "46bf9035f5d991555cbf3051b3f483310b5a325c0f4d6850a1b16a8691a7d6cc"
+      "documentation_revision": 4,
+      "sha256": "ed78e1985c9a897476431be9ca25c842d1688149bc40c2076182a25382276462"
     },
     "test/fixtures.cjs": {
       "version": "0.1.0-gaszu.1",
@@ -175,5 +180,5 @@
       "sha256": "e91cfa7856f2d049c538484a99f65d1726ba0e5b9479d4a68501f018ec4df648"
     }
   },
-  "documentation_revision": 3
+  "documentation_revision": 4
 }

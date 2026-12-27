@@ -94,7 +94,7 @@ test('public landing visibly embeds the approved logo and hardware diagram',()=>
     // resolved from the README and stored in the repository.
     const images=[...readme.matchAll(/!\[([^\]]+)\]\(([^\s)]+)\)/g)];
     assert.equal(images.length,2);
-    assert.deepEqual(images.map(x=>x[2]),['logo.png','docs/hardware-diagram.svg']);
+    assert.deepEqual(images.map(x=>x[2]),['logo.png','docs/hardware-diagram.png']);
     for(const text of ['RX-only','308 B','300/310 B','MQTT Discovery','LWT','świeżość','Cztery BMS'])assert.ok(readme.includes(text));
     for(const [,alt,target] of images){
         assert.ok(alt.length>8);
@@ -103,4 +103,9 @@ test('public landing visibly embeds the approved logo and hardware diagram',()=>
     const crypto=require('node:crypto');
     assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'logo.png'))).digest('hex'),
         'e0c6a047dfef75c56db426066162467f72359bb2a96888084b4c816f6b601488');
+    const diagram=fs.readFileSync(path.join(root,'docs/hardware-diagram.png'));
+    assert.equal(diagram.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    assert.equal(diagram.readUInt32BE(16),1040);
+    assert.equal(diagram.readUInt32BE(20),570);
+    assert.equal(crypto.createHash('sha256').update(diagram).digest('hex'),'61414d1a7a5bd411d713627b6f8fa5a26ffcaf6fe2885fdf79ed357c9bfb6c8c');
 });

@@ -2,6 +2,11 @@
 
 ## 1.0.0
 
+### Documentation revision 4
+
+- Embed the exact approved PNG wiring preview on the landing page and retain
+  the unchanged SVG source. No changes to the design, product or release.
+
 ### Documentation revision 3
 
 - Show the GASZU logo and passive hardware wiring diagram inline on the

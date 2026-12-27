@@ -17,7 +17,7 @@ Passive JK-BMS monitoring over RS485/TCP with Home Assistant MQTT entities. Read
 - Każdy BMS: świeżość i przyczyna niedostępności, nie sztuczne zero.
 - Cztery BMS sprawdzone w jednej rzeczywistej instalacji HA.
 
-![Schemat pasywnego podłączenia Waveshare ESP32-S3-RS485-CAN do RS485-2, MQTT i Home Assistant](docs/hardware-diagram.svg)
+![Schemat pasywnego podłączenia Waveshare ESP32-S3-RS485-CAN do RS485-2, MQTT i Home Assistant](docs/hardware-diagram.png)
 
 [Pełna dokumentacja / Full documentation](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/TECHNICAL.md) ·
 [Sprzęt i schemat / Hardware wiring](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/HARDWARE.md) ·
