@@ -11,6 +11,8 @@ try { cfg = readConfig(); } catch(error) {
 }
 if (cfg) {
     console.log('JK-BMS passive MQTT bridge ' + VERSION);
+    // MQTT connection is separate from the gateway socket. The retained LWT
+    // invalidates all BMS availability when this process dies unexpectedly.
     const client = mqtt.connect({
         protocol: cfg.mqtt_tls ? 'mqtts' : 'mqtt',
         host:cfg.mqtt.host,port:cfg.mqtt.port,

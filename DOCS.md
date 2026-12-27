@@ -1,8 +1,39 @@
-# Configuration and support
+# JK-BMS Passive MQTT Bridge – konfiguracja HAOS
 
-See [README.md](README.md) for the read-only mechanism, supported frame
-profiles, hardware examples, option schema, MQTT discovery topics,
-migration limitations and current validation status.
+Samodzielny add-on pasywnego odczytu JK-BMS. Odbiera surowy strumień RS485
+przez TCP, dekoduje 308-bajtowe DATA/SETUP z niezależnym ACK, publikuje
+encje do natywnej integracji MQTT Home Assistant. Nie wysyła komend do BMS.
+YamBMS pozostaje istniejącym masterem. Nie jest to integracja HACS,
+nie wymaga Node-RED, dashboardu ani aktywacji.
 
-For licensing and upstream credit see [NOTICE.md](NOTICE.md),
+## Pierwsze uruchomienie
+
+Dodatek eksperymentalny (manual start). Nie uruchamiaj równolegle z
+dotychczasowym publisherem na tym samym gateway/brokerze. Sprawdź:
+
+- `gateway_ip_port`: adres i port istniejącego, transparentnego sniffera TCP.
+- `mqttadresse_port`: adres i port brokera MQTT.
+- `mqttuser`, `mqttpass`: dane brokera, jeśli wymagane. Tylko w opcjach HA.
+- `mqtt_tls`: zgodnie z konfiguracją brokera.
+- `bridge_id`: stabilne, unikalne oznaczenie magistrali (np. local).
+- `mqtt_discovery_prefix`: zgodnie z HA (domyślnie homeassistant).
+- `cell_count`: 1–16, zastępowane przez zwalidowane SETUP.
+- `offline_seconds`: limit świeżości, domyślnie 90 s.
+- `legacy_ids`: false podczas pierwszego testu, true tylko przy świadomej
+  migracji konkretnych encji z poprzedniego dodatku.
+
+Po uruchomieniu log powinien pokazać połączenie gateway. Sprawdź po 60 s
+`validData` i powody odrzuceń. 300/310 B jeszcze nie interpretujemy;
+nie modyfikuj sprzętu i adresów na próbę. W natywnej integracji MQTT powinny
+pojawić się urządzenia o nazwach `JK-BMS <bridge_id> <adres>` i encje tylko po
+zwalidowanych danych. Porównaj niezależnie pomiary i działanie YamBMS.
+
+**Nie odinstalowuj starego dodatku przed zakończeniem testów.** W razie
+problemu zatrzymaj nowy mostek i uruchom poprzedni działający monitoring.
+Nie usuwaj starych danych Recorder ani całych przestrzeni MQTT. Szczegółowa
+mapa czujników, mechanizm, konfiguracja, instalacja ze sprawdzonego
+commitu, migracja i rollback znajdują się w [README.md](README.md).
+Kod: [gaszu/jk-bms-mqtt-bridge](https://github.com/gaszu/jk-bms-mqtt-bridge).
+
+Źródła, autorstwo i licencja niekomercyjna: [NOTICE.md](NOTICE.md),
 [LICENSE](LICENSE), [LICENSING.md](LICENSING.md).

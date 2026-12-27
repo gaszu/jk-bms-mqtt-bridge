@@ -1,24 +1,65 @@
 # JK-BMS Passive MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 0.1.2-gaszu.1. The original
-legacy fork is a reference, not a runtime dependency. Preserve LICENSE,
-licensing notices, upstream attribution and source history of the fork.
-Do not copy or modify Premium assets, paid features, activation, licence
-checks or restricted components. Do not publish/deploy without Adam's
-explicit request or claim hardware qualification from synthetic testing.
+Independent Community-only bridge, currently 0.1.3-gaszu.1.
+This repository is the **single authoritative source** of our HAOS add-on
+and standalone reader. The original legacy fork is a reference, never a
+runtime dependency. Preserve LICENSE, exact licensing notices, upstream
+attribution and source history of the fork. Do not copy/modify Premium
+assets, paid features, activation, license checks or restricted components.
 
-Until further explicit approval, this is strictly receive-only: keep the
-existing RS485 master, do not send any bytes to the serial gateway, do not
-subscribe to MQTT command topics or modify BMS settings. No CAN support
-or guessing identity. Validate every frame before deriving values. Use
-distinct transport sessions and device identities; no automatic topic
-migration, no raw packet/private credential logs. Document protocol and
-hardware assumptions and the reason for every intentional restriction.
-Future control must remain independently configured and separately validated.
+## Scope and invariants
 
-Review original configuration and model before any change, avoid unnecessary
-dependencies, keep source comments and README consistent, update version,
-CHANGELOG and community-versions.json when code/config changes. Manifest
-hashes regenerate deliberately, never during a build. Run npm test,
-npm run verify, and entrypoint loopback tests before publishing a release.
-No changes to live HA, MQTT or BMS until explicitly authorized.
+Until further explicit approval, strictly receive-only: keep the current
+RS485/YamBMS master, send no application bytes to the serial gateway,
+subscribe to no MQTT command topic and modify no BMS setting. CAN/UDP/BLE
+and active poll/write are outside current scope. Validate every frame
+before deriving values; never guess an address or convert missing/unknown
+values to zero. Use distinct transport sessions and device identities;
+dedicated stable MQTT namespace per bridge. Future optional control shall
+be a separately configured, default-off, independently validated module
+with exclusive ownership (not added implicitly to passive reader).
+
+## Maintainable code and documentation
+
+- Before any change inspect existing source, configuration/firmware,
+  actual device profile and topology, current tests and documented interfaces.
+  Do not assume installations/models/frames are identical.
+- Keep module responsibilities separate: configuration, transport/lifecycle,
+  protocol/decoding, MQTT identity/discovery, runtime packaging and tests.
+  Minimize runtime and dependencies. No unnecessary UI/dashboard layer.
+  Preserve existing functionality and identifiers except deliberate migration.
+- Meaningful comments are mandatory **in code** for non-obvious rules:
+  framing and CRC coverage, address/ACK integrity, scaling/units and offsets,
+  source of fields, timeouts/validity, session lifecycle, MQTT availability,
+  and why unsupported data is omitted. Document limits explicitly; avoid
+  comments that merely repeat the next instruction.
+- Maintain README as the authoritative technical description: architecture
+  diagram and responsibilities, current frame rules, exact options,
+  fields/topics/units and identity, hardware models and evidence (verified
+  separately from planned), failure/availability semantics and limits,
+  repository install/update path, migration and rollback, licensing and
+  roadmap. Include clear Polish documentation and an English shared
+  reference/overview where appropriate, no contradictory duplicated tables.
+- Add-on DOCS must explain setup and point to README. Keep docs, code,
+  manifests and CI synchronized in the same commit, never only in chat.
+
+## Versions and validation
+
+- Every change: update project version `x.y.z-gaszu.N`, CHANGELOG, version
+  constants, HA config, package lock and manifest. Changed source/config/test/
+  documentation files receive new individual versions and SHA-256; unchanged
+  files retain their last version. Never auto-update digest during builds.
+- Run `npm run verify` and `npm test`; real entrypoint loopback, actual
+  pinned Supervisor schema and amd64/arm64 build + container smoke must pass.
+  For a new supported frame/hardware profile, add reproducible tests and
+  documented reference data before enabling, with no fabricated capture.
+  Distinguish automated/synthetic results and successful live hardware test.
+- Never commit secrets, local config, logs or private raw packet dumps; never
+  log private frames. Preserve .gitignore/.dockerignore and manifest validation.
+- No release or live changes without Adam's explicit approval. Install/update
+  only from the verified commit of this repo; for private sources use local
+  addon copy or authorized access, not credentials in URLs. No deleting
+  previous add-ons/entities or global MQTT/Recorder purge: separate
+  authorized acceptance and cleanup only after independent live validation.
+  Always keep working rollback. No changes to existing RS485 master, BMS,
+  inverter, HA, broker or other repo without explicit authorization.

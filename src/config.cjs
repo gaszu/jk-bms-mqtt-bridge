@@ -9,6 +9,8 @@ function endpoint(value, name) {
     if (!u.hostname || !Number.isInteger(port) || port < 1 || port > 65535 || u.pathname !== '') throw new Error(name + ': invalid endpoint');
     return { host: u.hostname.replace(/^\[|\]$/g, ''), port };
 }
+// HA form types are checked again here because standalone JSON uses this
+// entrypoint too. A bridge id is durable identity (not a display label).
 function configuration(raw) {
     const bridge_id = raw.bridge_id ?? 'local';
     const mqtt_discovery_prefix = raw.mqtt_discovery_prefix ?? 'homeassistant';
@@ -22,6 +24,8 @@ function configuration(raw) {
     if (!Number.isInteger(offline_seconds) || offline_seconds < 10 || offline_seconds > 3600) throw new Error('offline_seconds must be 10–3600');
     if (raw.legacy_ids !== undefined && typeof raw.legacy_ids !== 'boolean') throw new Error('legacy_ids must be boolean');
     if (raw.mqtt_tls !== undefined && typeof raw.mqtt_tls !== 'boolean') throw new Error('mqtt_tls must be boolean');
+    // Reject accidentally imported unsupported legacy mode choices instead
+    // of implicitly changing the transport or becoming an active master.
     if (raw.use_gateway === false || raw.bms_broadcasting === false || raw.CAN_bus_usage === true)
         throw new Error('This bridge supports passive TCP gateway only; active polling/CAN is not supported');
     return {
@@ -34,6 +38,8 @@ function configuration(raw) {
         mqttpass: typeof raw.mqttpass === 'string' && raw.mqttpass ? raw.mqttpass : undefined
     };
 }
+// Supervisor supplies options.json at /data. Standalone can point to a
+// separate private file, and parse failures deliberately omit its content.
 function readConfig() {
     let raw;
     try { raw = JSON.parse(fs.readFileSync(process.env.JKBMS_CONFIG || '/data/options.json', 'utf8')); }

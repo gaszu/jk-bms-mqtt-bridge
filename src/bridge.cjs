@@ -8,6 +8,8 @@ const { identity, discovery } = require('./discovery.cjs');
 // ownership; this process deliberately has no socket.write path.
 function runBridge(cfg, mqtt, log = console.log) {
     const bridgeStatus = identity(cfg, 0).bridgeStatus;
+    // Discovery is per MQTT session; lastData tracks only published fresh DATA.
+    // Layout (SETUP cell count) is per addressed BMS and per TCP session.
     const discovered = new Set(), lastData = new Map(), packCounts = new Map();
     const counts = { bytes:0, validData:0, validSetup:0, drops:0 };
     let socket, reconnect, stopped = false, mqttReady = false, readyGeneration = 0;
@@ -28,6 +30,7 @@ function runBridge(cfg, mqtt, log = console.log) {
         discovered.clear();
         lastData.clear();
         const generation = ++readyGeneration;
+        // 1 global + 16 possible address statuses, no sensor discovery yet.
         let remaining = 17;
         const confirmed = error => {
             if (generation !== readyGeneration || stopped || !mqtt.connected) return;
@@ -53,6 +56,8 @@ function runBridge(cfg, mqtt, log = console.log) {
     });
     mqtt.on('error', () => { log('MQTT connection error'); });
 
+    // Bound the diagnostics key set even for many unsupported byte lengths.
+    // Logs contain aggregate counters, not raw payload or credentials.
     function reject(reason) {
         counts.drops++;
         const key = reason.startsWith('unsupported_') && /^unsupported_[0-9]+$/.test(reason) &&
@@ -60,6 +65,7 @@ function runBridge(cfg, mqtt, log = console.log) {
         counts[key] = (counts[key] || 0) + 1;
     }
     function onReply(frame) {
+        // Gate all DATA/SETUP before reading addresses or measurement offsets.
         const verdict = inspect(frame);
         if (verdict.reason) { reject(verdict.reason); return; }
         const { type, address } = verdict;
@@ -120,6 +126,7 @@ function runBridge(cfg, mqtt, log = console.log) {
         local.setTimeout(cfg.offline_seconds * 1000, () => local.destroy());
     }
     const timer = setInterval(() => {
+        // Per-BMS expiry is independent of traffic for its neighbours.
         const cutoff = Date.now() - cfg.offline_seconds * 1000;
         for (const [address, t] of lastData) if (t <= cutoff) {
             availability(address,'offline');

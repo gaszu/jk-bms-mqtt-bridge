@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.3-gaszu.1 — development documentation
+
+- Full technical PL/EN architecture, module boundaries, precise protocol,
+  hardware scope, MQTT mappings, configuration, migration/rollback and
+  verified-source HAOS installation plan.
+- Add-on documentation and source comments explain passive limits,
+  identity, checksum/field semantics, freshness and lifecycle decisions.
+- Development standards enforce docs/code/manifest synchronization;
+  regression verifies that all current decoded fields are documented.
+- No runtime functionality change except displayed version; no HA deployment.
+
 ## 0.1.2-gaszu.1 — development HAOS candidate
 
 - Fully qualified base image accepted by the Supervisor build schema.

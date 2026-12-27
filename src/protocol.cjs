@@ -3,13 +3,17 @@
 // are based on the community transport/telemetry of Jean-Luc Martinelli /
 // Simply Home Energy (see LICENSE and NOTICE.md); no Premium code is included.
 const HEADER = Buffer.from([0x55, 0xaa, 0xeb, 0x90]);
+// A malformed or unfinished reply cannot grow indefinitely in one session.
 const MAX_PENDING = 16384;
 
+// JK body: checksum is byte 299, covering indices 0..298.
 function sum8(bytes, end = 299) {
     let n = 0;
     for (let i = 0; i < end; i++) n = (n + bytes[i]) & 255;
     return n;
 }
+// Modbus CRC16 uses init FFFF / reflected polynomial A001. The ACK
+// CRC covers only its own bytes 300..305, independently of the JK body.
 function crc16(bytes, first = 0, end = bytes.length) {
     let crc = 65535;
     for (let i = first; i < end; i++) {
@@ -21,6 +25,8 @@ function crc16(bytes, first = 0, end = bytes.length) {
 function isHeader(buf, at) {
     return buf.length - at >= 4 && buf.subarray(at, at + 4).equals(HEADER);
 }
+// Recognise only the known 11-byte Modbus polls as delimiters. A partial
+// delimiter must survive the TCP chunk boundary; it never supplies identity.
 function pollPrefix(buf, at, n) {
     if (n < 1 || n > 11 || buf[at] < 1 || buf[at] > 15) return false;
     const known = [null, 0x10, 0x16, null, 0, 1, 2, 0, 0];
@@ -72,6 +78,8 @@ class Framer {
     }
 }
 
+// Only addressed 308-byte replies may reach the decoder. A valid 300-byte
+// body without its own ACK does not prove which BMS produced it.
 function inspect(frame) {
     if (frame.length !== 308) return { reason: 'unsupported_' + frame.length };
     if (!isHeader(frame, 0) || ![1, 2].includes(frame[4])) return { reason: 'header_type' };
@@ -88,6 +96,8 @@ function inspect(frame) {
 // All values map to the upstream public community DATA buffer parser
 // e1e32d6c66126190 at the pinned stage10. Expose read-only measurements;
 // unsupported binary codes and invalid SoC are omitted, not coerced to zero.
+// [internal key with unit/type suffix, integer format, offset, raw divisor].
+// Internal suffix maps into MQTT discovery; offsets are relative to JK body.
 const FIELDS = [
     ['Mos_temp_T','i16',144,10], ['Puissance_Totale_W','u32',154,1000],
     ['Courant_total_A','i32',158,1000], ['Sonde_1_temp_T','i16',162,10],
@@ -103,6 +113,9 @@ const FIELDS = [
     ['charge_status_N','u8',280,1]
 ];
 const READ = { i16:'readInt16LE', u16:'readUInt16LE', i32:'readInt32LE', u32:'readUInt32LE', u8:'readUInt8' };
+// Called only after inspect(DATA) succeeds, with 1..16 verified/configured
+// cells. No missing value is invented; complete-cell statistics require
+// all expected cell voltages, and per-cell resistance is the BMS's report.
 function decodeData(frame, cellCount) {
     const result = {};
     for (const [key, type, offset, scale] of FIELDS) {

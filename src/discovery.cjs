@@ -1,6 +1,10 @@
 'use strict';
-const VERSION = '0.1.2-gaszu.1';
+const VERSION = '0.1.3-gaszu.1';
+// 'master' is only the legacy MQTT label for explicit address 0. It is
+// not evidence of a master JK module in a YamBMS installation.
 const bmsString = address => address === 0 ? 'master' : String(address);
+// Default identities include the stable bridge id so two buses may share
+// BMS address 1 safely. Legacy ids are a deliberate one-publisher migration.
 function identity(cfg, address) {
     const id = 'BMS_' + bmsString(address);
     const bridge = 'jkbms_bridge/' + cfg.bridge_id;
@@ -16,6 +20,8 @@ function identity(cfg, address) {
 }
 function discovery(cfg, address, key) {
     const x = identity(cfg, address);
+    // Source keys retain a unit/type suffix for mapping; MQTT state topics use
+    // only the stable key itself, and binary states are sensors, not controls.
     const suffix = key.split('_').at(-1);
     const clean = key.slice(0, -(suffix.length + 1));
     const binary = suffix === 'B';
@@ -26,6 +32,7 @@ function discovery(cfg, address, key) {
         object_id: objectId, default_entity_id: domain + '.' + objectId,
         state_topic: x.baseTopic + '/' + clean,
         availability: [{topic:x.bridgeStatus},{topic:x.bmsStatus}],
+        // Both publisher readiness and per-BMS freshness are required.
         availability_mode:'all',
         device:{identifiers:[x.deviceID],name:x.deviceName,manufacturer:'JK-BMS',model:'JK-BMS RS485 (passive)',sw_version:VERSION}
     };
@@ -43,6 +50,8 @@ function discovery(cfg, address, key) {
             if (['V','A','R'].includes(suffix)) config.suggested_display_precision = 3;
         }
     }
+    // Individual omitted fields must expire even if other fields from that
+    // same addressed BMS continue to arrive.
     config.expire_after = cfg.offline_seconds;
     return { topic: cfg.mqtt_discovery_prefix + '/' + domain + '/' + objectId + '/config', config };
 }
