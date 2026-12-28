@@ -1,6 +1,6 @@
 # GASZU – JK-BMS MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 1.1.1.
+Independent Community-only bridge, currently 1.2.1.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream

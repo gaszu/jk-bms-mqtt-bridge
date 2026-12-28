@@ -14,7 +14,7 @@ const style = `
 `;
 class GASZUProcessCard extends HTMLElement {
  constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML='<style>'+style+'</style><ha-card><main class="wrap"></main></ha-card>';this.root=this.shadowRoot.querySelector('main')}
- setConfig(config){this.config={prefix:config.prefix||'jkbms_local',addresses:config.addresses||[1,2,3,4],version:config.version||'1.1.1',warn:config.warn_seconds||15,offline:config.offline_seconds||90};this.render()}
+ setConfig(config){this.config={prefix:config.prefix||'jkbms_local',addresses:config.addresses||[1,2,3,4],version:config.version||'1.2.1',warn:config.warn_seconds||15,offline:config.offline_seconds||90};this.render()}
  set hass(hass){this._hass=hass;this.render()}
  connectedCallback(){this.timer=setInterval(()=>this.render(),1000)}
  disconnectedCallback(){clearInterval(this.timer)}

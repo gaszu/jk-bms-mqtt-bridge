@@ -2,7 +2,7 @@
 
 ![GASZU – JK-BMS MQTT Bridge](../logo.png)
 
-**1.1.1 · Community**
+**1.2.1 · Community**
 
 [English overview](#english-overview) · [Schemat](#architektura) ·
 [Konfiguracja](#konfiguracja) · [Encje](#telemetria-i-encje-mqtt) ·

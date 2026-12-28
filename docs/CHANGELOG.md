@@ -1,6 +1,6 @@
 # Full changelog
 
-## 1.1.1
+## 1.2.1
 
 - Display-only native integration name GASZU – JK-BMS RS485 Bridge. The
   MQTT-publishing app retains its existing name and all identifiers. Minor

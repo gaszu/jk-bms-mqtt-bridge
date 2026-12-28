@@ -1,4 +1,4 @@
-# GASZU – JK-BMS RS485 Bridge: natywna integracja Home Assistant (1.1.1)
+# GASZU – JK-BMS RS485 Bridge: natywna integracja Home Assistant (1.2.1)
 
 **Nie jest wymagana do pasywnej pracy dodatku.** Istniejący
 HAOS App i MQTT Discovery są nadal źródłami telemetrii. Nowa integracja służy
@@ -56,7 +56,7 @@ równoległej zmiany w tych polach; Supervisor nie oferuje tutaj atomowego
 compare-and-swap z innym edytorem. Nie edytuj jednocześnie ustawień na dwóch
 ekranach. Po błędzie sprawdź stan opcji przed ponowieniem.
 
-Jeden config entry na dodatek i stabilny bridge ID. Zmiana nazwy w 1.1.1
+Jeden config entry na dodatek i stabilny bridge ID. Zmiana nazwy w 1.2.1
 nie zmienia domeny `gaszu_jk_bms_bridge`, slug ani identyfikatorów MQTT.
 Migracja aktualizuje tylko stary, dokładnie wygenerowany tytuł, a własna
 nazwa użytkownika pozostaje bez zmian. Nie trzeba usuwać wpisu integracji. Integracja rejestruje
@@ -105,7 +105,7 @@ and retains all unedited options and secrets. Explicit save, optional app-only
 restart, readback, no network probe or BMS command. A separate configuration
 device exposes expected BMS count; existing MQTT telemetry/identities and
 history are unchanged. The MQTT-publishing app retains its existing name.
-The 1.1.1 title-only migration preserves user-customized titles and stable
+The 1.2.1 title-only migration preserves user-customized titles and stable
 entry/device/entity identifiers. Core/Container uses the standalone reader
 and MQTT.
 The passive app auto-detects verified addresses 0–15 from 308-byte frames.
@@ -114,4 +114,4 @@ Expected BMS count 0–16 is diagnostic only (0 = no expectation). The optional
 Royal dashboard reads the existing MQTT entities, takes an explicit address
 list (default [1, 2, 3, 4]), and its layout was validated for four modules only.
 Other counts need visual validation. The native integration was tested against
-pinned Core 2026.12.3 with a mocked Supervisor; the 1.1.1 display-name migration has not yet been deployed live.
+pinned Core 2026.12.3 with a mocked Supervisor; the 1.2.1 display-name migration has not yet been deployed live.
