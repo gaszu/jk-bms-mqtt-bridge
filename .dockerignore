@@ -25,3 +25,16 @@ secrets
 
 __pycache__/
 *.pyc
+
+secrets.yaml
+**/secrets.yaml
+.esphome
+**/.esphome
+*.pcap
+**/*.pcap
+*.bin
+**/*.bin
+*capture*.json
+**/*capture*.json
+build-only.yaml
+**/build-only.yaml

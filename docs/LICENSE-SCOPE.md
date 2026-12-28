@@ -133,3 +133,15 @@ Third-party dependencies retain their respective licenses. See the exact
 
 Primary texts: [OSI MIT](https://opensource.org/license/mit) ·
 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+
+### Direct ESP32 research branch
+
+The [experimental firmware](../experiments/direct-esp32/README.md) is not
+a replacement or license migration for the current add-on. Only explicitly
+listed original ESPHome adapter/freshness files are MIT. The wire profile
+is derived from primary factual specifications and a privately retained
+authorized sample; author previously saw upstream, so this is not a
+clean-room claim. Its remaining provenance is under review and not MIT.
+No raw capture or actual private measurements are committed. The source
+archive and tests contain synthetic data only. Production remains supported
+until verified field equivalence, approved deployment and explicit migration.

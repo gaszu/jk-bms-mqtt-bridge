@@ -1,0 +1,6 @@
+secrets.yaml
+*.pcap
+*.bin
+*capture*.json
+.esphome/
+__pycache__/

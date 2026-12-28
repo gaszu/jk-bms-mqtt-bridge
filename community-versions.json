@@ -3,16 +3,16 @@
   "reference": "f6214023c96432ecdbb22f24d72671a8aa71d858",
   "files": {
     ".dockerignore": {
-      "version": "1.1.0",
-      "sha256": "5ee1d8829ba187c9c4d8a65ab2b8d4f26117763b12a2c978586b2bbebf274d7d"
+      "version": "1.2.2",
+      "sha256": "fca918cadd40cafab1e739302cb25d57330ca7a0ec8d189ed6183b2085682940"
     },
     ".github/workflows/ci.yml": {
       "version": "1.2.2",
-      "sha256": "2db8b47b5d5d27c22bba6e9a68fcfa691677c63b17437df14abdb3fb30454242"
+      "sha256": "7540d11ddbf2adf2646a2385241b2a9db53eb34aa0bb2af76f3121c1dbada3a2"
     },
     ".gitignore": {
-      "version": "1.1.0",
-      "sha256": "b4ac9bd4309128a66217802961fb3ce08f3e39f01b176b2cce7c026494df242e"
+      "version": "1.2.2",
+      "sha256": "cabcc66ee5f352cb009b452b4f5a2f0d624869ab0a5d46d3af78e529e1f5e843"
     },
     "AGENTS.md": {
       "version": "1.2.2",
@@ -165,7 +165,7 @@
     },
     "docs/LICENSE-SCOPE.md": {
       "version": "1.2.2",
-      "sha256": "83db966ba5117d5d89e32cd54391bdb68d947d03a014a164312fe0bb218de2a5"
+      "sha256": "c44cdd314b0b700873d180d505c450f2e19fb614c42d1ac2cb51611e7317380c"
     },
     "docs/TECHNICAL.md": {
       "version": "1.2.2",
@@ -197,6 +197,82 @@
       "version": "0.1.4-gaszu.1",
       "sha256": "7dc631719d5595459d13b7e33fa87aae1d3bdfe84f4195c137d3dfa92d3af020"
     },
+    "experiments/direct-esp32/.gitignore": {
+      "version": "1.2.2",
+      "sha256": "72b627ee822ab980fb1b137af672c41c0432bbd241103dd5fbda3cfc7c54390f"
+    },
+    "experiments/direct-esp32/AGENTS.md": {
+      "version": "1.2.2",
+      "sha256": "e1a5756d25bcec50edc5c174e63e70d7cfee4fa267756ecaf6e062ab9c1c6847"
+    },
+    "experiments/direct-esp32/LICENSE-MIT.txt": {
+      "version": "1.2.2",
+      "sha256": "66ec96ee84ce2c7a1e9672dda47abe81678a806ada379ac66d90985db14daa5a"
+    },
+    "experiments/direct-esp32/NOTICE": {
+      "version": "1.2.2",
+      "sha256": "93353e583a47edbd2aeab9c85a5291f67c8cfba70b62d844b94b1f52a1ade654"
+    },
+    "experiments/direct-esp32/README.md": {
+      "version": "1.2.2",
+      "sha256": "5185c27855bbb154dd3410e4186d9e1ac230f3dc309975e4139fb0df906c0429"
+    },
+    "experiments/direct-esp32/components/gaszu_rs485_reader/__init__.py": {
+      "version": "1.2.2",
+      "sha256": "8017e87e8ee9e7070e19d0e6de4dd4751f2d70ef6c9455ee04cd43943cd8a641"
+    },
+    "experiments/direct-esp32/components/gaszu_rs485_reader/freshness.h": {
+      "version": "1.2.2",
+      "sha256": "2ac12aaf412f73e2d0f03cd36955ec0376a71ec6cfd9f89493ee31b288b2850d"
+    },
+    "experiments/direct-esp32/components/gaszu_rs485_reader/reader.h": {
+      "version": "1.2.2",
+      "sha256": "5bbc15dcaa6004c9143b258149c0b61d2b408f4981154547cd9d2f047e4d164e"
+    },
+    "experiments/direct-esp32/components/gaszu_rs485_reader/wire_decoder.h": {
+      "version": "1.2.2",
+      "sha256": "b74b424f2acc9748d57cf78edee1a54c26855061dfb403b790a17b35d52fa647"
+    },
+    "experiments/direct-esp32/examples/.gitignore": {
+      "version": "1.2.2",
+      "sha256": "1d39f8763e3549ca282df291ba64913071cbea2479cefcb872b4fc1402b2c18e"
+    },
+    "experiments/direct-esp32/examples/waveshare-native.yaml": {
+      "version": "1.2.2",
+      "sha256": "527f31bdad3bb2d98cb88e373170de9d91fb70e597b1d0b4f2c3ac948a1a7ccc"
+    },
+    "experiments/direct-esp32/tests/freshness.cpp": {
+      "version": "1.2.2",
+      "sha256": "1d81d2f8c4170efcec3ea5afb0c924ffbd092c832934db7185ab8cdb0815f030"
+    },
+    "experiments/direct-esp32/tests/mock/esphome/components/mqtt/mqtt_client.h": {
+      "version": "1.2.2",
+      "sha256": "c14bd452d1ba3a1f9d506652aa44f15ec207a92eadc44333475b1f6a7d741afb"
+    },
+    "experiments/direct-esp32/tests/mock/esphome/components/uart/uart.h": {
+      "version": "1.2.2",
+      "sha256": "904abb2489be902f5a3a9d101e00359cc44069390433b705e5ecc3c867d9c8e9"
+    },
+    "experiments/direct-esp32/tests/mock/esphome/core/component.h": {
+      "version": "1.2.2",
+      "sha256": "7cdc79bf99efc85eec1f2b86a838ed02477ae4138b8665fbafe4a557895cb713"
+    },
+    "experiments/direct-esp32/tests/mock/esphome/core/hal.h": {
+      "version": "1.2.2",
+      "sha256": "177ae65acd361a6f0f074fa961ad0c839712d7ab894e20fc02b487a5eb3ff741"
+    },
+    "experiments/direct-esp32/tests/reader.cpp": {
+      "version": "1.2.2",
+      "sha256": "781f75268887c326d23f03d09e3ae3708d45776b0fd29142b5b3291c5b18221d"
+    },
+    "experiments/direct-esp32/tests/wire.cpp": {
+      "version": "1.2.2",
+      "sha256": "1949bd2a1b7b5655d79d0431162f51fdadd165923f4b2720ba5c2d3644d1dbfe"
+    },
+    "experiments/direct-esp32/versions.json": {
+      "version": "1.2.2",
+      "sha256": "57301d46477ad235dd23455b25976adc9c280223952728b7dd3c4b656590cf48"
+    },
     "experiments/official-modbus/LICENSE": {
       "version": "1.2.2",
       "sha256": "66ec96ee84ce2c7a1e9672dda47abe81678a806ada379ac66d90985db14daa5a"
@@ -223,7 +299,7 @@
     },
     "license-scope.json": {
       "version": "1.2.2",
-      "sha256": "f4723e6c4daa08f79a5e4a50b0ede6fec9acbcf833d8bb2d98adce97c3ffaf6b"
+      "sha256": "0bfd343b571b38f42721ac3d1a7309e45c475bbb30941f31d8bbfff75ab33f7a"
     },
     "logo.png": {
       "version": "0.1.5-gaszu.1",
@@ -303,15 +379,15 @@
     },
     "test/license-scope.test.cjs": {
       "version": "1.2.2",
-      "sha256": "191767b411e5efa390999a14d00134a4b58875c582602b4849ff02db0ebd6c5c"
+      "sha256": "996df920cd0134db16e0a6979e6ac4cbf7b8a61be743f029ed574356a0b5bffc"
     },
     "test/loopback.test.cjs": {
       "version": "0.1.4-gaszu.1",
       "sha256": "995a931ef4bb8a9c16b48bf4fca70363c6a71a0e49d8f16d01caf21746f9b258"
     },
     "verify.cjs": {
-      "version": "1.1.0",
-      "sha256": "6eac478d65fe6acdf5576cf0788ed8b055f2e4ba0ee8b4168f0524e4965e2934"
+      "version": "1.2.2",
+      "sha256": "db689ee4146f79a1e7d3fb28cc117d77c493aaf5ad95d2c4df70bdba95e2d24b"
     }
   }
 }

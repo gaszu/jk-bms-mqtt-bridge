@@ -24,6 +24,15 @@ jobs:
       - run: npm test
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test/ha -p test_model.py -v
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s experiments/official-modbus -p "test_*.py" -v
+      - name: Offline direct ESP32 synthetic host experiments (no hardware)
+        run: |
+          cd experiments/direct-esp32
+          g++ -std=c++17 -Wall -Wextra -Werror -I components/gaszu_rs485_reader tests/wire.cpp -o /tmp/gaszu-wire-test
+          /tmp/gaszu-wire-test
+          g++ -std=c++17 -Wall -Wextra -Werror -I components/gaszu_rs485_reader tests/freshness.cpp -o /tmp/gaszu-freshness-test
+          /tmp/gaszu-freshness-test
+          g++ -std=c++17 -Wall -Wextra -Werror -I tests/mock -I components/gaszu_rs485_reader tests/reader.cpp -o /tmp/gaszu-reader-test
+          /tmp/gaszu-reader-test
   build:
     needs: regression
     runs-on: ubuntu-latest

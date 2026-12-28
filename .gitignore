@@ -12,3 +12,10 @@ secrets/
 
 __pycache__/
 *.pyc
+
+secrets.yaml
+.esphome/
+*.pcap
+*.bin
+*capture*.json
+build-only.yaml
