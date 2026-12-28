@@ -20,7 +20,7 @@
     },
     "CHANGELOG.md": {
       "version": "1.1.0",
-      "sha256": "0263917f0abbb05dc4cf678899279c76afd400f28c89dbd4a9f44955e328de8e"
+      "sha256": "606b5cf22106ff517f4e31e697b312be1a3bdcdc934c4c315153a0ce5e5c6988"
     },
     "COMMERCIAL_LICENSE.md": {
       "version": "0.1.0-gaszu.1",
@@ -132,7 +132,7 @@
     },
     "docs/CHANGELOG.md": {
       "version": "1.1.0",
-      "sha256": "f2dcfdc2c80f9287b5008fc0f55feb1aae725fc82884fca7e4315a5707056418"
+      "sha256": "5db6ccf8c6250005d70e5efb6d9d1030d5bb8ac9f77b14900167df4b185021ba"
     },
     "docs/HAOS.md": {
       "version": "1.0.0",
@@ -145,7 +145,7 @@
     },
     "docs/INTEGRATION.md": {
       "version": "1.1.0",
-      "sha256": "173ce8c0e980b2dec1c06ef6de29b5d7b3a10c1538c337e866231c572f053120"
+      "sha256": "7a90330d74bc45f8dfce575e8204625cd94eafcea9383a89ed8ce04ba2e70594"
     },
     "docs/TECHNICAL.md": {
       "version": "1.1.0",

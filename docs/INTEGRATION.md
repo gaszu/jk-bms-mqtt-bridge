@@ -1,6 +1,6 @@
-# GASZU Bridge – natywna integracja Home Assistant (kandydat 1.1.0)
+# GASZU Bridge – natywna integracja Home Assistant (1.1.0)
 
-**Wersja rozwojowa. Nie jest wymagana do pasywnej pracy dodatku.** Istniejący
+**Nie jest wymagana do pasywnej pracy dodatku.** Istniejący
 HAOS App i MQTT Discovery są nadal źródłami telemetrii. Nowa integracja służy
 wyłącznie do konfiguracji oraz diagnostyki z **Ustawienia → Urządzenia i usługi**.
 
@@ -9,7 +9,7 @@ wyłącznie do konfiguracji oraz diagnostyki z **Ustawienia → Urządzenia i us
 1. Upewnij się, że GASZU – JK-BMS MQTT Bridge jest zainstalowany w HAOS App
    Store i ma poprawne opcje. Integracja korzysta z istniejącego dodatku,
    także wersji 1.0.0; nie instaluje, nie uruchamia i nie aktualizuje go.
-2. Pobierz zweryfikowany commit z gałęzi rozwojowej. Skopiuj folder
+2. Pobierz zweryfikowaną opublikowaną wersję/commit z GitHub. Skopiuj folder
    `custom_components/gaszu_jk_bms_bridge` do folderu konfiguracji Home
    Assistant (`/config/custom_components/gaszu_jk_bms_bridge/`). Nie
    nadpisuj `configuration.yaml` ani innych integracji. To instalacja
@@ -27,6 +27,9 @@ wyłącznie do konfiguracji oraz diagnostyki z **Ustawienia → Urządzenia i us
    - `offline_seconds`: limit świeżości 10–3600 s;
    - `expected_bms`: 0–16, **oczekiwana liczba diagnostyczna**, 0 oznacza
      brak oczekiwania. Nie steruje liczbą wykrywanych BMS, nie filtruje ramek.
+     Mostek autodetekuje zweryfikowane adresy 0–15 (do 16 możliwych adresów)
+     z ramek 308 B. Test rzeczywisty z czterema BMS; większe instalacje
+     wymagają odrębnej kwalifikacji.
 6. Osobny formularz potwierdzenia pozwala zapisać ustawienia i opcjonalnie
    zrestartować **wyłącznie działający dodatek**, nie całe HA. Bez zaznaczenia
    restartu ustawienia obowiązują przy kolejnym uruchomieniu dodatku.
@@ -83,10 +86,11 @@ Dodaj zasób dashboardu typu JavaScript module:
 Utwórz osobny dashboard z [przykładowego YAML](../dashboard/dashboard-v2.yaml).
 Dopasuj `prefix: jkbms_local` do faktycznego bridge_id,
 `addresses` do wykrywanych adresów, a `offline_seconds` do opcji
-dodatku; nie używaj przykładowego prefiksu w ciemno. Ten panel v2 obsługuje
-układ do czterech modułów i domyślne niezmienione entity_id (nie legacy_ids
-ani ręcznie przemianowane encje). Dla innego układu korzystaj z natywnych
-encji MQTT. To oddzielny panel, nie zastępuje istniejącego dashboardu.
+dodatku; nie używaj przykładowego prefiksu w ciemno. Panel v2 przyjmuje listę adresów, domyślnie [1, 2, 3, 4],
+nie wykrywa jej automatycznie. Układ graficzny zweryfikowano dla czterech
+modułów, domyślnych niezmienionych entity_id (nie legacy_ids ani ręcznie
+przemianowanych encji); inne liczby wymagają wizualnego testu i ewentualnego
+dopasowania. Natywne encje MQTT nie mają tego ograniczenia układu. To oddzielny panel, nie zastępuje istniejącego dashboardu.
 
 ## English summary
 
@@ -96,4 +100,11 @@ and retains all unedited options and secrets. Explicit save, optional app-only
 restart, readback, no network probe or BMS command. A separate configuration
 device exposes expected BMS count; existing MQTT telemetry/identities and
 history are unchanged. Core/Container uses the standalone reader and MQTT.
-The optional Royal dashboard reads the existing MQTT entities only.
+The passive app auto-detects verified addresses 0–15 from 308-byte frames.
+Four real BMS were verified; larger setups still require qualification.
+Expected BMS count 0–16 is diagnostic only (0 = no expectation). The optional
+Royal dashboard reads the existing MQTT entities, takes an explicit address
+list (default [1, 2, 3, 4]), and its layout was validated for four modules only.
+Other counts need visual validation. The native integration was tested against
+pinned Core 2026.12.3 with a mocked Supervisor; live config flow installation
+and restart have not yet been performed.

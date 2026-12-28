@@ -2,7 +2,7 @@
 
 ## 1.1.0
 
-- Development candidate: native configuration companion for installed HAOS app,
+- Native configuration companion for installed HAOS app,
   Supervisor option validation and readback, explicit app restart, redacted
   diagnostics and separate configuration device. Existing MQTT identities remain.
 - Source of deployed Royal dashboard v2, sanitized reusable example and shared
