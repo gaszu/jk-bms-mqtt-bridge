@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """Pure validation and redaction, no network/HA calls."""
 
 from ipaddress import ip_address

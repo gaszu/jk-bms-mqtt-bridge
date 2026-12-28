@@ -1,8 +1,17 @@
-# GASZU – JK-BMS RS485 Bridge: natywna integracja Home Assistant (1.2.1)
+# GASZU – JK-BMS RS485 Bridge: natywna integracja Home Assistant (1.2.2)
 
 **Nie jest wymagana do pasywnej pracy dodatku.** Istniejący
 HAOS App i MQTT Discovery są nadal źródłami telemetrii. Nowa integracja służy
 wyłącznie do konfiguracji oraz diagnostyki z **Ustawienia → Urządzenia i usługi**.
+
+## Licencja / License
+
+Ten niezależny komponent konfiguracji i karta Royal są MIT.
+Dekoder/add-on publikujący MQTT pozostaje PolyForm Noncommercial; nie
+zmieniamy licencji całego zestawu. [Dokładny zakres](LICENSE-SCOPE.md).
+This independent configuration companion and Royal card are MIT; the
+underlying Community decoder remains PolyForm Noncommercial. See the same
+file-scope document.
 
 ## Instalacja i konfiguracja
 

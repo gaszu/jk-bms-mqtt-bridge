@@ -9,4 +9,4 @@ Przed migracją ze starego dodatku sprawdź zgodność encji i zachowaj kopię u
 
 [Konfiguracja i migracja / Setup and migration](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/HAOS.md) ·
 [Pełna dokumentacja / Technical reference](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/TECHNICAL.md) ·
-[Licencja / License](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/LICENSE)
+[Licencje / Licenses: MIT i PolyForm](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/LICENSE-SCOPE.md)

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """Redacted native HA diagnostics, using the existing MQTT registry only."""
 
 from datetime import datetime, timezone

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """A single configuration diagnostic, never duplicate BMS telemetry."""
 
 from homeassistant.components.sensor import SensorEntity

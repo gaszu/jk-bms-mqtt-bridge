@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """Administrator-only native app selection and options forms."""
 
 import asyncio

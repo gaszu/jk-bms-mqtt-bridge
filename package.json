@@ -1,6 +1,6 @@
 {
   "name": "jkbms-passive-mqtt-bridge",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "description": "Passive JK-BMS RS485/TCP to Home Assistant MQTT",
   "license": "SEE LICENSE IN LICENSE",

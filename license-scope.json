@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "default_license": "PolyForm-Noncommercial-1.0.0",
+  "default_license_text": "LICENSE",
+  "license_texts": {
+    "MIT": "LICENSES/MIT.txt",
+    "PolyForm-Noncommercial-1.0.0": "LICENSE"
+  },
+  "explicit_mit_files": [
+    "artwork/icon.svg",
+    "artwork/logo.svg",
+    "custom_components/gaszu_jk_bms_bridge/__init__.py",
+    "custom_components/gaszu_jk_bms_bridge/config_flow.py",
+    "custom_components/gaszu_jk_bms_bridge/const.py",
+    "custom_components/gaszu_jk_bms_bridge/diagnostics.py",
+    "custom_components/gaszu_jk_bms_bridge/manifest.json",
+    "custom_components/gaszu_jk_bms_bridge/model.py",
+    "custom_components/gaszu_jk_bms_bridge/sensor.py",
+    "custom_components/gaszu_jk_bms_bridge/strings.json",
+    "custom_components/gaszu_jk_bms_bridge/supervisor.py",
+    "custom_components/gaszu_jk_bms_bridge/translations/en.json",
+    "custom_components/gaszu_jk_bms_bridge/translations/pl.json",
+    "dashboard/DESIGN.md",
+    "dashboard/dashboard-v2.yaml",
+    "dashboard/gaszu-ems-mark.svg",
+    "dashboard/gaszu-process-card-v2.js",
+    "docs/LICENSE-SCOPE.md",
+    "docs/brand/GASZU-Royal.css",
+    "docs/brand/GASZU-Royal.md",
+    "icon.png",
+    "icon.png.license",
+    "license-scope.json",
+    "logo.png",
+    "logo.png.license",
+    "test/dashboard.test.cjs",
+    "test/ha/test_ha_api.py",
+    "test/ha/test_model.py",
+    "test/license-scope.test.cjs"
+  ],
+  "original_upstream_notices": [
+    "LICENSE",
+    "LICENSING.md",
+    "PREMIUM_LICENSE.md",
+    "COMMERCIAL_LICENSE.md",
+    "NOTICE.md"
+  ],
+  "third_party_dependencies": "Retain their own license terms and notices; see package-lock.json and dependency packages.",
+  "note": "Only the listed original GASZU files are MIT. The runtime and remaining Community source stay PolyForm. License files are license notices, not additional code."
+}

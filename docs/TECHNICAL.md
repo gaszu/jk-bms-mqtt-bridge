@@ -2,7 +2,7 @@
 
 ![GASZU – JK-BMS MQTT Bridge](../logo.png)
 
-**1.2.1 · Community**
+**1.2.2 · Community**
 
 [English overview](#english-overview) · [Schemat](#architektura) ·
 [Konfiguracja](#konfiguracja) · [Encje](#telemetria-i-encje-mqtt) ·
@@ -17,9 +17,11 @@ Nie zarządza ładowaniem, rozładowaniem, balansowaniem ani parametrami ochrony
 
 Kod jest oparty na wiedzy protokołu i publicznej części Community projektu
 Jean-Luc Martinelli / SmartPhoton, nie na jego płatnych elementach.
-Zobacz [NOTICE.md](../NOTICE.md) i [LICENSE](../LICENSE). Licencja jest
-**niekomercyjna**; nie jest to MIT ani automatyczna zgoda na zastosowanie
-firmowe, instalatorskie lub sprzedaż. Szczegóły: [LICENSING.md](../LICENSING.md).
+Zobacz [NOTICE.md](../NOTICE.md) i [LICENSE](../LICENSE). Dekoder i
+pozostała część Community nadal mają licencję **PolyForm Noncommercial**.
+Niezależne komponenty GASZU, karta Royal i autorska marka wskazane w
+[zakresie plików MIT](LICENSE-SCOPE.md) mają osobną licencję. Nie oznacza
+to zgody na zastosowanie komercyjne całego mostka.
 
 ## Architektura
 
@@ -483,4 +485,5 @@ an exclusive publisher. A first live HAOS installation with four JK-BMS devices 
   broad hardware qualification is still pending. CI checks the actual Supervisor schema, loopback process
 and dual-architecture container builds; future control requires a separate,
 explicitly enabled and validated module. Upstream attribution and the
-original noncommercial [license](../LICENSE) are preserved.
+original noncommercial [license](../LICENSE) are preserved. Only the
+explicitly listed independent GASZU components use [MIT](LICENSE-SCOPE.md).

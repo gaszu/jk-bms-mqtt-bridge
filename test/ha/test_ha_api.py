@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """Actual pinned HA Core API compatibility, mocked Supervisor only.
 
 Run in the official HA 2026.12.3 image, without network or real HA state.

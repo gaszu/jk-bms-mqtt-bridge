@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """Shared configuration metadata; the Supervisor app remains source of truth."""
 
 DOMAIN = "gaszu_jk_bms_bridge"

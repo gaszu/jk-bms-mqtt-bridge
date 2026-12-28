@@ -1,11 +1,22 @@
 # GASZU – JK-BMS MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 1.2.1.
+Independent Community-only bridge, currently 1.2.2.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream
 attribution and source history of the fork. Do not copy/modify Premium
 assets, paid features, activation, license checks or restricted components.
+
+## License scope
+
+- Only files explicitly enumerated in `license-scope.json` are MIT, with
+  per-directory LICENSE or SPDX/sidecar. Preserve exact upstream LICENSE,
+  licensing notices, attribution and third-party dependency licenses.
+  Remaining Community source, including the decoder, field mapping and
+  legacy MQTT compatibility, stays PolyForm Noncommercial. No blanket
+  relicensing. Before adding MIT material review provenance and update the
+  explicit path list; uncertain/derived material is not relicensed. See
+  docs/LICENSE-SCOPE.md.
 
 ## Scope and invariants
 

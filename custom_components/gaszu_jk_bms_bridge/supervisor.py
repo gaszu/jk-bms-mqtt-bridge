@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """Supported HA Core 2026.12.3 Supervisor AddonManager adapter.
 
 No direct HTTP endpoints/tokens. Imports are lazy to support non-HAOS hosts.

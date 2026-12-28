@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+# SPDX-License-Identifier: MIT
 """Fast pure-function regression; no HA, credentials or network."""
 import importlib
 from pathlib import Path

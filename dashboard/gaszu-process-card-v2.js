@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+ * SPDX-License-Identifier: MIT */
 /* GASZU live read-only process view. Original approved layout; no third-party deps. */
 (() => {
 const esc = s => String(s ?? '—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14,7 +16,7 @@ const style = `
 `;
 class GASZUProcessCard extends HTMLElement {
  constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML='<style>'+style+'</style><ha-card><main class="wrap"></main></ha-card>';this.root=this.shadowRoot.querySelector('main')}
- setConfig(config){this.config={prefix:config.prefix||'jkbms_local',addresses:config.addresses||[1,2,3,4],version:config.version||'1.2.1',warn:config.warn_seconds||15,offline:config.offline_seconds||90};this.render()}
+ setConfig(config){this.config={prefix:config.prefix||'jkbms_local',addresses:config.addresses||[1,2,3,4],version:config.version||'1.2.2',warn:config.warn_seconds||15,offline:config.offline_seconds||90};this.render()}
  set hass(hass){this._hass=hass;this.render()}
  connectedCallback(){this.timer=setInterval(()=>this.render(),1000)}
  disconnectedCallback(){clearInterval(this.timer)}

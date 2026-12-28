@@ -1,5 +1,14 @@
 # Full changelog
 
+## 1.2.2
+
+- Explicit file-level mixed-license separation: original GASZU native
+  configuration companion, Royal card, artwork, brand tokens and specified
+  independent tests are MIT; all remaining Community runtime and protocol
+  material retain PolyForm Noncommercial 1.0.0. Upstream license, attribution
+  and notices preserved. No Premium code or unused legacy graph is present.
+- No decoder, transport, configuration, identity or credential behavior change.
+
 ## 1.2.1
 
 - Display-only native integration name GASZU – JK-BMS RS485 Bridge. The

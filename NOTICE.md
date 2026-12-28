@@ -1,6 +1,6 @@
 # Attribution and boundaries
 
-GASZU – JK-BMS MQTT Bridge, version 1.2.1.
+GASZU – JK-BMS MQTT Bridge, version 1.2.2.
 
 Copyright notices and the noncommercial license of the original project are preserved.
 Protocol knowledge, checksum/ACK layout, public community frame field mapping and
@@ -22,3 +22,13 @@ agreement would be required for professional, installer or business use.
 
 Original GASZU victory-laurel artwork was created for this bridge; no upstream
 Premium or third-party image assets were copied.
+
+## Independent GASZU portions
+
+The original GASZU native configuration companion, Royal dashboard, artwork,
+brand tokens and independent tests explicitly enumerated in license-scope.json
+are MIT licensed; their copyright notices and license texts are included.
+The original upstream attribution and noncommercial scope above continue to
+apply to the remaining Community source, including the Node decoder/runtime.
+No MIT grant is made for upstream or uncertain material; combined use remains
+subject to applicable licenses. See docs/LICENSE-SCOPE.md.

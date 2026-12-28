@@ -8,5 +8,8 @@ WORKDIR /bridge
 COPY --from=build /bridge/node_modules ./node_modules
 COPY --from=build /bridge/src ./src
 COPY --from=build /bridge/LICENSE /bridge/LICENSING.md /bridge/NOTICE.md /bridge/PREMIUM_LICENSE.md /bridge/COMMERCIAL_LICENSE.md ./
+COPY --from=build /bridge/license-scope.json ./
+COPY --from=build /bridge/LICENSES/MIT.txt ./LICENSES/MIT.txt
+COPY --from=build /bridge/docs/LICENSE-SCOPE.md ./docs/LICENSE-SCOPE.md
 ENV NODE_ENV=production
 CMD ["node", "src/main.cjs"]

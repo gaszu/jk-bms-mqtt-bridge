@@ -2,7 +2,7 @@
 
 ![Logo GASZU – JK-BMS MQTT Bridge](logo.png)
 
-**1.2.1 · Community**
+**1.2.2 · Community**
 
 Pasywny odczyt JK-BMS przez RS485/TCP i publikacja encji w Home Assistant przez MQTT. Bez sterowania BMS.
 
@@ -25,5 +25,5 @@ Passive JK-BMS monitoring over RS485/TCP with Home Assistant MQTT entities. Read
 [Instalacja / Installation](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/HAOS.md) ·
 [Historia wersji / Changelog](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/CHANGELOG.md)
 
-[Licencja niekomercyjna / Noncommercial license](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/LICENSE) ·
+[Licencje: MIT / PolyForm Noncommercial](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/LICENSE-SCOPE.md) ·
 [Autorstwo / Attribution](https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/NOTICE.md)

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 Adam Gasz and GASZU contributors
+ * SPDX-License-Identifier: MIT */
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');

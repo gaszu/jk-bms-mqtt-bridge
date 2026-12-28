@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.2.1';
+const VERSION = '1.2.2';
 // 'master' is only the legacy MQTT label for explicit address 0. It is
 // not evidence of a master JK module in a YamBMS installation.
 const bmsString = address => address === 0 ? 'master' : String(address);
