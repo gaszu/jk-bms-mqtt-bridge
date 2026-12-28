@@ -2,7 +2,7 @@
 
 ![GASZU – JK-BMS MQTT Bridge](../logo.png)
 
-**1.0.0 · Community**
+**1.1.0 · Community**
 
 [English overview](#english-overview) · [Schemat](#architektura) ·
 [Konfiguracja](#konfiguracja) · [Encje](#telemetria-i-encje-mqtt) ·
@@ -302,6 +302,9 @@ Osobne retained deklaracje i dostępność diagnostyczna są resetowane przed
 global online, żeby stare znaczniki czasu nie wyglądały na świeże po restarcie.
 
 ## Instalacja i migracja HAOS
+
+Opcjonalna [natywna integracja konfiguracji HA](INTEGRATION.md) korzysta z
+istniejącego dodatku i nie zastępuje MQTT Discovery.
 
 Dokumentacja opisuje **plan do wykonania po uzyskaniu zgody**, a nie
 przeprowadzoną instalację. Nasz addon ma nowy slug `jk_bms_passive_mqtt_bridge`,

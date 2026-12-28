@@ -22,3 +22,6 @@ secrets
 **/*.pfx
 *.p12
 **/*.p12
+
+__pycache__/
+*.pyc

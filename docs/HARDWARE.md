@@ -124,7 +124,7 @@ Wi-Fi przez własne sekrety ESPHome; nie umieszczaj ich w repozytorium.
   świeże pomiary adresów BMS oraz stan mastera. Brak danych nie jest zerem.
 - Jeżeli nie odbierasz ramek, sprawdź właściwe RS485-2, A/B, istniejącą
   aktywność mastera, parametry UART i brak drugiego klienta. Nie dodawaj
-  aktywnych zapytań. Wersja 1.0.0 dekoduje 308 B z niezależnym ACK/adresem;
+  aktywnych zapytań. Mostek dekoduje 308 B z niezależnym ACK/adresem;
   300/310 B są liczone, ale nieinterpretowane. [Pełna specyfikacja](TECHNICAL.md).
 
 ## English overview

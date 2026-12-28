@@ -1,0 +1,16 @@
+title: GASZU Bridge
+views:
+  - title: Diagnostyka
+    path: diagnostyka
+    type: panel
+    icon: mdi:lan-connect
+    cards:
+      - type: custom:gaszu-process-card
+        prefix: jkbms_local
+        addresses: [1, 2, 3, 4]
+        version: "1.1.0"
+        warn_seconds: 15
+        offline_seconds: 90
+
+# Resource URL: /local/gaszu-bridge/gaszu-process-card-v2.js (module)
+# GASZU Royal; highlighted node small text #e0fff3 for contrast.

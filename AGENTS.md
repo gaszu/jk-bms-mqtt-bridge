@@ -1,6 +1,6 @@
 # GASZU – JK-BMS MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 1.0.0.
+Independent Community-only bridge, currently 1.1.0.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream
@@ -61,6 +61,14 @@ with exclusive ownership (not added implicitly to passive reader).
   migration instructions live in docs/HAOS.md; preserve complete version
   history in docs/CHANGELOG.md. Keep docs, code,
   manifests and CI synchronized in the same commit, never only in chat.
+
+- Native HA integration is a separate configuration companion. Do not claim
+  ownership of MQTT devices or duplicate telemetry. Use the supported HA Core
+  Supervisor AddonManager, preserve unedited options/secrets, explicit save
+  and optional app-only restart. Never probe the single-client gateway.
+  Validate the actual pinned Core API and config/OptionsFlow in CI.
+- Optional dashboard uses read-only MQTT states and the shared
+  docs/brand/GASZU-Royal.md/.css; do not copy private instance identifiers.
 
 ## Versions and validation
 

@@ -1,0 +1,130 @@
+{
+  "title": "GASZU – JK-BMS MQTT Bridge",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect GASZU app",
+        "description": "Select the installed passive bridge. This does not change settings or start the app.",
+        "data": {
+          "addon_slug": "GASZU app"
+        }
+      }
+    },
+    "error": {
+      "haos_required": "Home Assistant OS with Supervisor is required. On Core/Container use the standalone bridge and MQTT.",
+      "addon_not_found": "The installed GASZU app was not found. Install it from the App Store.",
+      "supervisor_unavailable": "Supervisor unavailable. Try again later.",
+      "already_configured": "This app is already configured.",
+      "duplicate_bridge": "This bridge identifier already belongs to another entry.",
+      "identity_changed": "The bridge identity changed outside this integration. Review MQTT migration, then re-add only this integration.",
+      "invalid_bridge": "Invalid app bridge identifier.",
+      "invalid_options": "Invalid settings.",
+      "invalid_endpoint": "Enter host:port without a URL or credentials.",
+      "invalid_cell_count": "Cell count must be 1–16.",
+      "invalid_timeout": "Freshness limit must be 10–3600 s.",
+      "invalid_bms_count": "Expected BMS count: 0–16 (0 means no expectation).",
+      "confirm_required": "Confirm that you want to save.",
+      "broker_confirmation": "Confirm reuse of existing credentials after changing the broker endpoint or TLS.",
+      "concurrent_change": "Settings changed concurrently. Cancel and reopen configuration.",
+      "save_failed": "Save not confirmed. Check current app settings before retrying.",
+      "readback_failed": "Post-save readback not confirmed. No automatic retry. Check app options.",
+      "not_running": "App is stopped. Save without restart or start it from the App Store.",
+      "restart_failed": "Settings may have been saved, but restart was not confirmed. Check app status; no automatic retry."
+    },
+    "abort": {
+      "haos_required": "Home Assistant OS with Supervisor is required. On Core/Container use the standalone bridge and MQTT.",
+      "addon_not_found": "The installed GASZU app was not found. Install it from the App Store.",
+      "supervisor_unavailable": "Supervisor unavailable. Try again later.",
+      "already_configured": "This app is already configured.",
+      "duplicate_bridge": "This bridge identifier already belongs to another entry.",
+      "identity_changed": "The bridge identity changed outside this integration. Review MQTT migration, then re-add only this integration.",
+      "invalid_bridge": "Invalid app bridge identifier.",
+      "invalid_options": "Invalid settings.",
+      "invalid_endpoint": "Enter host:port without a URL or credentials.",
+      "invalid_cell_count": "Cell count must be 1–16.",
+      "invalid_timeout": "Freshness limit must be 10–3600 s.",
+      "invalid_bms_count": "Expected BMS count: 0–16 (0 means no expectation).",
+      "confirm_required": "Confirm that you want to save.",
+      "broker_confirmation": "Confirm reuse of existing credentials after changing the broker endpoint or TLS.",
+      "concurrent_change": "Settings changed concurrently. Cancel and reopen configuration.",
+      "save_failed": "Save not confirmed. Check current app settings before retrying.",
+      "readback_failed": "Post-save readback not confirmed. No automatic retry. Check app options.",
+      "not_running": "App is stopped. Save without restart or start it from the App Store.",
+      "restart_failed": "Settings may have been saved, but restart was not confirmed. Check app status; no automatic retry."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bridge settings",
+        "description": "MQTT credentials stay in the app. BMS addresses are detected automatically; expected count is diagnostic only (0 = no expectation). No TCP probe is made to avoid displacing the sniffer client.",
+        "data": {
+          "gateway_ip_port": "RS485/TCP gateway (host:port)",
+          "mqttadresse_port": "MQTT broker (host:port)",
+          "mqtt_tls": "MQTT TLS",
+          "cell_count": "Default cell count",
+          "offline_seconds": "Freshness timeout (s)",
+          "expected_bms": "Expected BMS count (diagnostics)"
+        }
+      },
+      "confirm": {
+        "title": "Save settings",
+        "description": "Confirm saving app options. Restart is optional; without restart, runtime changes take effect on next start. Changing broker/TLS reuses existing broker credentials. MQTT identities remain unchanged.",
+        "data": {
+          "confirm": "Confirm save",
+          "restart": "Restart running app after save",
+          "broker_confirm": "Trust new broker/TLS and reuse existing credentials"
+        }
+      }
+    },
+    "error": {
+      "haos_required": "Home Assistant OS with Supervisor is required. On Core/Container use the standalone bridge and MQTT.",
+      "addon_not_found": "The installed GASZU app was not found. Install it from the App Store.",
+      "supervisor_unavailable": "Supervisor unavailable. Try again later.",
+      "already_configured": "This app is already configured.",
+      "duplicate_bridge": "This bridge identifier already belongs to another entry.",
+      "identity_changed": "The bridge identity changed outside this integration. Review MQTT migration, then re-add only this integration.",
+      "invalid_bridge": "Invalid app bridge identifier.",
+      "invalid_options": "Invalid settings.",
+      "invalid_endpoint": "Enter host:port without a URL or credentials.",
+      "invalid_cell_count": "Cell count must be 1–16.",
+      "invalid_timeout": "Freshness limit must be 10–3600 s.",
+      "invalid_bms_count": "Expected BMS count: 0–16 (0 means no expectation).",
+      "confirm_required": "Confirm that you want to save.",
+      "broker_confirmation": "Confirm reuse of existing credentials after changing the broker endpoint or TLS.",
+      "concurrent_change": "Settings changed concurrently. Cancel and reopen configuration.",
+      "save_failed": "Save not confirmed. Check current app settings before retrying.",
+      "readback_failed": "Post-save readback not confirmed. No automatic retry. Check app options.",
+      "not_running": "App is stopped. Save without restart or start it from the App Store.",
+      "restart_failed": "Settings may have been saved, but restart was not confirmed. Check app status; no automatic retry."
+    },
+    "abort": {
+      "haos_required": "Home Assistant OS with Supervisor is required. On Core/Container use the standalone bridge and MQTT.",
+      "addon_not_found": "The installed GASZU app was not found. Install it from the App Store.",
+      "supervisor_unavailable": "Supervisor unavailable. Try again later.",
+      "already_configured": "This app is already configured.",
+      "duplicate_bridge": "This bridge identifier already belongs to another entry.",
+      "identity_changed": "The bridge identity changed outside this integration. Review MQTT migration, then re-add only this integration.",
+      "invalid_bridge": "Invalid app bridge identifier.",
+      "invalid_options": "Invalid settings.",
+      "invalid_endpoint": "Enter host:port without a URL or credentials.",
+      "invalid_cell_count": "Cell count must be 1–16.",
+      "invalid_timeout": "Freshness limit must be 10–3600 s.",
+      "invalid_bms_count": "Expected BMS count: 0–16 (0 means no expectation).",
+      "confirm_required": "Confirm that you want to save.",
+      "broker_confirmation": "Confirm reuse of existing credentials after changing the broker endpoint or TLS.",
+      "concurrent_change": "Settings changed concurrently. Cancel and reopen configuration.",
+      "save_failed": "Save not confirmed. Check current app settings before retrying.",
+      "readback_failed": "Post-save readback not confirmed. No automatic retry. Check app options.",
+      "not_running": "App is stopped. Save without restart or start it from the App Store.",
+      "restart_failed": "Settings may have been saved, but restart was not confirmed. Check app status; no automatic retry."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "expected_bms": {
+        "name": "Expected BMS count (0 = automatic)"
+      }
+    }
+  }
+}

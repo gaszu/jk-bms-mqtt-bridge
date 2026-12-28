@@ -29,8 +29,8 @@ if(!/^\d+\.\d+\.\d+$/.test(pkg.version) || manifest.version!==pkg.version || VER
 // Private files ignored by Git and Docker are exempt only when untracked.
 // Git checkout verification additionally includes the index to catch a
 // mistakenly force-added ignored file. Container builds have no .git.
-const ignoredPart=name=>['.git','node_modules','secrets','options.json','.env'].includes(name)||
-    /(?:\.local\.json|\.log|\.pem|\.key|\.pfx|\.p12)$/.test(name)||name.startsWith('.env.');
+const ignoredPart=name=>['.git','node_modules','__pycache__','secrets','options.json','.env'].includes(name)||
+    /(?:\.local\.json|\.log|\.pem|\.key|\.pfx|\.p12|\.pyc)$/.test(name)||name.startsWith('.env.');
 const ignoredFile=file=>file.split('/').some(ignoredPart);
 function allFiles(dir=''){
     const entries=fs.readdirSync(path.join(root,dir),{withFileTypes:true});

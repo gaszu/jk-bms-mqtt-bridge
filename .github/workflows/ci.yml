@@ -22,6 +22,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run verify
       - run: npm test
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test/ha -p test_model.py -v
   build:
     needs: regression
     runs-on: ubuntu-latest
@@ -35,6 +36,12 @@ jobs:
             -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/bridge:ro" \
             --entrypoint python3 ghcr.io/home-assistant/amd64-hassio-supervisor:2026.12.4 \
             /bridge/test/haos-schema.py
+      - name: Validate native HA config flow against pinned Core 2026.12.3
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp \
+            -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/bridge:ro" -w /bridge \
+            --entrypoint python3 ghcr.io/home-assistant/home-assistant:2026.12.3 \
+            -m unittest discover -s test/ha -p test_ha_api.py -v
       - name: Validate amd64 and arm64 container images (no publication)
         run: docker buildx build --platform linux/amd64,linux/arm64 --output=type=cacheonly .
       - name: Verify add-on image starts from options.json and stops gracefully

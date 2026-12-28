@@ -1,0 +1,130 @@
+{
+  "title": "GASZU – JK-BMS MQTT Bridge",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz z dodatkiem GASZU",
+        "description": "Wybierz istniejący pasywny mostek. Nie zmieniamy konfiguracji ani nie uruchamiamy dodatku.",
+        "data": {
+          "addon_slug": "Dodatek GASZU"
+        }
+      }
+    },
+    "error": {
+      "haos_required": "Home Assistant OS z działającym Supervisorem jest wymagany. W Core/Container użyj samodzielnego mostka i MQTT.",
+      "addon_not_found": "Nie znaleziono zainstalowanego dodatku GASZU. Zainstaluj go ze sklepu aplikacji.",
+      "supervisor_unavailable": "Supervisor niedostępny. Spróbuj ponownie później.",
+      "already_configured": "Ten dodatek jest już skonfigurowany.",
+      "duplicate_bridge": "Identyfikator mostka jest już przypisany do innego wpisu.",
+      "identity_changed": "Identyfikator mostka zmieniono poza integracją. Usuń i dodaj ponownie wyłącznie wpis integracji po sprawdzeniu migracji MQTT.",
+      "invalid_bridge": "Nieprawidłowy identyfikator mostka w dodatku.",
+      "invalid_options": "Nieprawidłowe ustawienia.",
+      "invalid_endpoint": "Wpisz adres host:port bez URL i danych logowania.",
+      "invalid_cell_count": "Liczba cel musi wynosić 1–16.",
+      "invalid_timeout": "Limit świeżości musi wynosić 10–3600 s.",
+      "invalid_bms_count": "Oczekiwana liczba BMS: 0–16 (0 oznacza bez limitu).",
+      "confirm_required": "Potwierdź zapis ustawień.",
+      "broker_confirmation": "Potwierdź ponowne użycie istniejących danych logowania przy zmienionym adresie lub TLS brokera.",
+      "concurrent_change": "Ustawienia zmieniono równolegle. Anuluj i otwórz konfigurację ponownie.",
+      "save_failed": "Zapis niepotwierdzony. Sprawdź aktualne ustawienia dodatku przed ponowną próbą.",
+      "readback_failed": "Nie potwierdzono odczytu po zapisie. Nie ponawiamy automatycznie. Sprawdź opcje dodatku.",
+      "not_running": "Dodatek nie działa. Zapisz bez restartu lub uruchom go w sklepie aplikacji.",
+      "restart_failed": "Ustawienia mogły zostać zapisane, ale restart niepotwierdzony. Sprawdź status dodatku; nie ponawiamy automatycznie."
+    },
+    "abort": {
+      "haos_required": "Home Assistant OS z działającym Supervisorem jest wymagany. W Core/Container użyj samodzielnego mostka i MQTT.",
+      "addon_not_found": "Nie znaleziono zainstalowanego dodatku GASZU. Zainstaluj go ze sklepu aplikacji.",
+      "supervisor_unavailable": "Supervisor niedostępny. Spróbuj ponownie później.",
+      "already_configured": "Ten dodatek jest już skonfigurowany.",
+      "duplicate_bridge": "Identyfikator mostka jest już przypisany do innego wpisu.",
+      "identity_changed": "Identyfikator mostka zmieniono poza integracją. Usuń i dodaj ponownie wyłącznie wpis integracji po sprawdzeniu migracji MQTT.",
+      "invalid_bridge": "Nieprawidłowy identyfikator mostka w dodatku.",
+      "invalid_options": "Nieprawidłowe ustawienia.",
+      "invalid_endpoint": "Wpisz adres host:port bez URL i danych logowania.",
+      "invalid_cell_count": "Liczba cel musi wynosić 1–16.",
+      "invalid_timeout": "Limit świeżości musi wynosić 10–3600 s.",
+      "invalid_bms_count": "Oczekiwana liczba BMS: 0–16 (0 oznacza bez limitu).",
+      "confirm_required": "Potwierdź zapis ustawień.",
+      "broker_confirmation": "Potwierdź ponowne użycie istniejących danych logowania przy zmienionym adresie lub TLS brokera.",
+      "concurrent_change": "Ustawienia zmieniono równolegle. Anuluj i otwórz konfigurację ponownie.",
+      "save_failed": "Zapis niepotwierdzony. Sprawdź aktualne ustawienia dodatku przed ponowną próbą.",
+      "readback_failed": "Nie potwierdzono odczytu po zapisie. Nie ponawiamy automatycznie. Sprawdź opcje dodatku.",
+      "not_running": "Dodatek nie działa. Zapisz bez restartu lub uruchom go w sklepie aplikacji.",
+      "restart_failed": "Ustawienia mogły zostać zapisane, ale restart niepotwierdzony. Sprawdź status dodatku; nie ponawiamy automatycznie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia mostka",
+        "description": "Dane logowania MQTT pozostają w dodatku. BMS wykrywane są automatycznie; oczekiwana liczba służy wyłącznie diagnostyce (0 = brak oczekiwania). Nie testujemy połączenia TCP, aby nie rozłączać sniffera.",
+        "data": {
+          "gateway_ip_port": "Bramka RS485/TCP (host:port)",
+          "mqttadresse_port": "Broker MQTT (host:port)",
+          "mqtt_tls": "MQTT TLS",
+          "cell_count": "Domyślna liczba cel",
+          "offline_seconds": "Limit świeżości (s)",
+          "expected_bms": "Oczekiwana liczba BMS (diagnostyka)"
+        }
+      },
+      "confirm": {
+        "title": "Zapisz ustawienia",
+        "description": "Potwierdź zapis w dodatku. Restart jest opcjonalny; bez restartu zmiany mechanizmu zaczną działać po kolejnym uruchomieniu. Zmiana brokera/TLS ponownie użyje jego dotychczasowych danych logowania. Nie zmieniamy identyfikatorów MQTT.",
+        "data": {
+          "confirm": "Potwierdzam zapis",
+          "restart": "Zrestartuj działający dodatek po zapisie",
+          "broker_confirm": "Ufamy nowemu brokerowi/TLS i użyjemy istniejącego logowania"
+        }
+      }
+    },
+    "error": {
+      "haos_required": "Home Assistant OS z działającym Supervisorem jest wymagany. W Core/Container użyj samodzielnego mostka i MQTT.",
+      "addon_not_found": "Nie znaleziono zainstalowanego dodatku GASZU. Zainstaluj go ze sklepu aplikacji.",
+      "supervisor_unavailable": "Supervisor niedostępny. Spróbuj ponownie później.",
+      "already_configured": "Ten dodatek jest już skonfigurowany.",
+      "duplicate_bridge": "Identyfikator mostka jest już przypisany do innego wpisu.",
+      "identity_changed": "Identyfikator mostka zmieniono poza integracją. Usuń i dodaj ponownie wyłącznie wpis integracji po sprawdzeniu migracji MQTT.",
+      "invalid_bridge": "Nieprawidłowy identyfikator mostka w dodatku.",
+      "invalid_options": "Nieprawidłowe ustawienia.",
+      "invalid_endpoint": "Wpisz adres host:port bez URL i danych logowania.",
+      "invalid_cell_count": "Liczba cel musi wynosić 1–16.",
+      "invalid_timeout": "Limit świeżości musi wynosić 10–3600 s.",
+      "invalid_bms_count": "Oczekiwana liczba BMS: 0–16 (0 oznacza bez limitu).",
+      "confirm_required": "Potwierdź zapis ustawień.",
+      "broker_confirmation": "Potwierdź ponowne użycie istniejących danych logowania przy zmienionym adresie lub TLS brokera.",
+      "concurrent_change": "Ustawienia zmieniono równolegle. Anuluj i otwórz konfigurację ponownie.",
+      "save_failed": "Zapis niepotwierdzony. Sprawdź aktualne ustawienia dodatku przed ponowną próbą.",
+      "readback_failed": "Nie potwierdzono odczytu po zapisie. Nie ponawiamy automatycznie. Sprawdź opcje dodatku.",
+      "not_running": "Dodatek nie działa. Zapisz bez restartu lub uruchom go w sklepie aplikacji.",
+      "restart_failed": "Ustawienia mogły zostać zapisane, ale restart niepotwierdzony. Sprawdź status dodatku; nie ponawiamy automatycznie."
+    },
+    "abort": {
+      "haos_required": "Home Assistant OS z działającym Supervisorem jest wymagany. W Core/Container użyj samodzielnego mostka i MQTT.",
+      "addon_not_found": "Nie znaleziono zainstalowanego dodatku GASZU. Zainstaluj go ze sklepu aplikacji.",
+      "supervisor_unavailable": "Supervisor niedostępny. Spróbuj ponownie później.",
+      "already_configured": "Ten dodatek jest już skonfigurowany.",
+      "duplicate_bridge": "Identyfikator mostka jest już przypisany do innego wpisu.",
+      "identity_changed": "Identyfikator mostka zmieniono poza integracją. Usuń i dodaj ponownie wyłącznie wpis integracji po sprawdzeniu migracji MQTT.",
+      "invalid_bridge": "Nieprawidłowy identyfikator mostka w dodatku.",
+      "invalid_options": "Nieprawidłowe ustawienia.",
+      "invalid_endpoint": "Wpisz adres host:port bez URL i danych logowania.",
+      "invalid_cell_count": "Liczba cel musi wynosić 1–16.",
+      "invalid_timeout": "Limit świeżości musi wynosić 10–3600 s.",
+      "invalid_bms_count": "Oczekiwana liczba BMS: 0–16 (0 oznacza bez limitu).",
+      "confirm_required": "Potwierdź zapis ustawień.",
+      "broker_confirmation": "Potwierdź ponowne użycie istniejących danych logowania przy zmienionym adresie lub TLS brokera.",
+      "concurrent_change": "Ustawienia zmieniono równolegle. Anuluj i otwórz konfigurację ponownie.",
+      "save_failed": "Zapis niepotwierdzony. Sprawdź aktualne ustawienia dodatku przed ponowną próbą.",
+      "readback_failed": "Nie potwierdzono odczytu po zapisie. Nie ponawiamy automatycznie. Sprawdź opcje dodatku.",
+      "not_running": "Dodatek nie działa. Zapisz bez restartu lub uruchom go w sklepie aplikacji.",
+      "restart_failed": "Ustawienia mogły zostać zapisane, ale restart niepotwierdzony. Sprawdź status dodatku; nie ponawiamy automatycznie."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "expected_bms": {
+        "name": "Oczekiwana liczba BMS (0 = automatycznie)"
+      }
+    }
+  }
+}
