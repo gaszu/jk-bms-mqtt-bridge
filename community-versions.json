@@ -221,6 +221,10 @@
       "version": "0.1.4-gaszu.1",
       "sha256": "f9520c7f0f41f3e59971a80484dbb8ec01c29e6962b94a89401aabeb0caf9684"
     },
+    "test/dashboard.test.cjs": {
+      "version": "1.1.0",
+      "sha256": "8c97698e4e5b62d8102cd3a274f810e6f9ac3c361dc3b7d1410f715c4f534971"
+    },
     "test/documentation.test.cjs": {
       "version": "1.0.0",
       "documentation_revision": 4,
