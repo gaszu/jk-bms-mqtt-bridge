@@ -12,6 +12,7 @@ from homeassistant.components.hassio import AddonManager, get_addons_list
 from homeassistant.helpers.hassio import is_hassio
 from homeassistant import config_entries
 from custom_components.gaszu_jk_bms_bridge import config_flow as cf
+from custom_components import gaszu_jk_bms_bridge as integration
 from custom_components.gaszu_jk_bms_bridge import diagnostics, sensor
 from custom_components.gaszu_jk_bms_bridge.const import DOMAIN
 from custom_components.gaszu_jk_bms_bridge.model import ConfigError
@@ -49,6 +50,23 @@ class ActualHACompatibility(unittest.IsolatedAsyncioTestCase):
         entity=sensor.ExpectedBms(entry())
         self.assertEqual(entity.device_info["identifiers"],{(DOMAIN,SLUG)})
         self.assertEqual(entity.native_value,4)
+    async def test_title_only_minor_migration(self):
+        old=SimpleNamespace(version=1,minor_version=1,
+            title="GASZU – JK-BMS MQTT Bridge (local)",data=entry().data,options=entry().options)
+        update=Mock()
+        hass=SimpleNamespace(config_entries=SimpleNamespace(async_update_entry=update))
+        await integration.async_migrate_entry(hass,old)
+        update.assert_called_once_with(old,minor_version=2,title="GASZU – JK-BMS RS485 Bridge (local)")
+        self.assertEqual(cf.BridgeConfigFlow.VERSION,1)
+        self.assertEqual(cf.BridgeConfigFlow.MINOR_VERSION,2)
+        update.reset_mock()
+        old.title="My custom bridge"
+        await integration.async_migrate_entry(hass,old)
+        update.assert_called_once_with(old,minor_version=2)
+        update.reset_mock()
+        old.minor_version=2
+        await integration.async_migrate_entry(hass,old)
+        update.assert_not_called()
     async def test_config_flow_does_not_apply(self):
         flow=attach(cf.BridgeConfigFlow(),entry())
         with patch.object(cf,"is_supervised",return_value=True), patch.object(cf,"installed",return_value={SLUG:"GASZU"}), patch.object(cf,"read_info",AsyncMock(return_value=(None,info()))):
@@ -58,6 +76,7 @@ class ActualHACompatibility(unittest.IsolatedAsyncioTestCase):
                 result=await flow.async_step_user({"addon_slug":SLUG})
             self.assertEqual(result["type"],"create_entry")
             self.assertEqual(result["data"],{"addon_slug":SLUG,"bridge_id":"local"})
+            self.assertEqual(result["title"],"GASZU – JK-BMS RS485 Bridge (local)")
     async def test_options_explicit_save_keeps_secrets_no_restart(self):
         flow=attach(cf.BridgeOptionsFlow(),entry())
         state=dict(RAW)

@@ -1,9 +1,9 @@
 {
-  "title": "GASZU – JK-BMS MQTT Bridge",
+  "title": "GASZU – JK-BMS RS485 Bridge",
   "config": {
     "step": {
       "user": {
-        "title": "Connect GASZU app",
+        "title": "Connect RS485 bridge to MQTT app",
         "description": "Select the installed passive bridge. This does not change settings or start the app.",
         "data": {
           "addon_slug": "GASZU app"
@@ -56,7 +56,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Bridge settings",
+        "title": "RS485 bridge settings",
         "description": "MQTT credentials stay in the app. BMS addresses are detected automatically; expected count is diagnostic only (0 = no expectation). No TCP probe is made to avoid displacing the sniffer client.",
         "data": {
           "gateway_ip_port": "RS485/TCP gateway (host:port)",

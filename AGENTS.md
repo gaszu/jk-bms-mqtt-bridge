@@ -1,6 +1,6 @@
 # GASZU – JK-BMS MQTT Bridge – development rules
 
-Independent Community-only bridge, currently 1.1.0.
+Independent Community-only bridge, currently 1.1.1.
 This repository is the **single authoritative source** of our HAOS add-on
 and standalone reader. The original legacy fork is a reference, never a
 runtime dependency. Preserve LICENSE, exact licensing notices, upstream
@@ -62,7 +62,11 @@ with exclusive ownership (not added implicitly to passive reader).
   history in docs/CHANGELOG.md. Keep docs, code,
   manifests and CI synchronized in the same commit, never only in chat.
 
-- Native HA integration is a separate configuration companion. Do not claim
+- Native HA integration is a separate configuration companion, displayed
+  as **GASZU – JK-BMS RS485 Bridge**. The app publishing MQTT retains its
+  established GASZU – JK-BMS MQTT Bridge name. Never change the domain,
+  slug, unique IDs, or user-customized entry titles for display renaming.
+  Use a title-only minor migration for an exact previously-generated title. Do not claim
   ownership of MQTT devices or duplicate telemetry. Use the supported HA Core
   Supervisor AddonManager, preserve unedited options/secrets, explicit save
   and optional app-only restart. Never probe the single-client gateway.

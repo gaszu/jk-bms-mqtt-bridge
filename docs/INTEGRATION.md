@@ -1,4 +1,4 @@
-# GASZU Bridge – natywna integracja Home Assistant (1.1.0)
+# GASZU – JK-BMS RS485 Bridge: natywna integracja Home Assistant (1.1.1)
 
 **Nie jest wymagana do pasywnej pracy dodatku.** Istniejący
 HAOS App i MQTT Discovery są nadal źródłami telemetrii. Nowa integracja służy
@@ -18,7 +18,8 @@ wyłącznie do konfiguracji oraz diagnostyki z **Ustawienia → Urządzenia i us
 3. Po sprawdzeniu plików wykonaj autoryzowany restart **Core HA** wymagany
    do pierwszego wczytania custom component. Nie restartuj YamBMS ani BMS.
 4. Ustawienia → Urządzenia i usługi → Dodaj integrację → wybierz
-   **GASZU – JK-BMS MQTT Bridge**, następnie istniejący dodatek GASZU.
+   **GASZU – JK-BMS RS485 Bridge**, następnie istniejący dodatek
+   GASZU – JK-BMS MQTT Bridge.
 5. Przy tej integracji wybierz **Konfiguruj** (OptionsFlow). Formularz
    odczytuje bieżące opcje dodatku. Dostępne pola:
    - `gateway_ip_port`: adres bramki host:port;
@@ -55,7 +56,10 @@ równoległej zmiany w tych polach; Supervisor nie oferuje tutaj atomowego
 compare-and-swap z innym edytorem. Nie edytuj jednocześnie ustawień na dwóch
 ekranach. Po błędzie sprawdź stan opcji przed ponowieniem.
 
-Jeden config entry na dodatek i stabilny bridge ID. Integracja rejestruje
+Jeden config entry na dodatek i stabilny bridge ID. Zmiana nazwy w 1.1.1
+nie zmienia domeny `gaszu_jk_bms_bridge`, slug ani identyfikatorów MQTT.
+Migracja aktualizuje tylko stary, dokładnie wygenerowany tytuł, a własna
+nazwa użytkownika pozostaje bez zmian. Nie trzeba usuwać wpisu integracji. Integracja rejestruje
 **odrębne urządzenie konfiguracyjne** GASZU (Configuration), z jednym
 sensorem oczekiwanej liczby magazynów. Nie rejestruje dodatkowych encji
 telemetrii. HA 2026.12.3 posiada pojedynczego właściciela urządzenia w
@@ -94,17 +98,20 @@ dopasowania. Natywne encje MQTT nie mają tego ograniczenia układu. To oddzieln
 
 ## English summary
 
-The native HAOS companion adds an administrator configuration flow and options
+The native HAOS companion named GASZU – JK-BMS RS485 Bridge adds
+an administrator configuration flow and options
 flow for an existing GASZU app. It uses Home Assistant's Supervisor AddonManager
 and retains all unedited options and secrets. Explicit save, optional app-only
 restart, readback, no network probe or BMS command. A separate configuration
 device exposes expected BMS count; existing MQTT telemetry/identities and
-history are unchanged. Core/Container uses the standalone reader and MQTT.
+history are unchanged. The MQTT-publishing app retains its existing name.
+The 1.1.1 title-only migration preserves user-customized titles and stable
+entry/device/entity identifiers. Core/Container uses the standalone reader
+and MQTT.
 The passive app auto-detects verified addresses 0–15 from 308-byte frames.
 Four real BMS were verified; larger setups still require qualification.
 Expected BMS count 0–16 is diagnostic only (0 = no expectation). The optional
 Royal dashboard reads the existing MQTT entities, takes an explicit address
 list (default [1, 2, 3, 4]), and its layout was validated for four modules only.
 Other counts need visual validation. The native integration was tested against
-pinned Core 2026.12.3 with a mocked Supervisor; live config flow installation
-and restart have not yet been performed.
+pinned Core 2026.12.3 with a mocked Supervisor; the 1.1.1 display-name migration has not yet been deployed live.

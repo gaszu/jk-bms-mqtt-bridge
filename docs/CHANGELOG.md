@@ -1,5 +1,13 @@
 # Full changelog
 
+## 1.1.1
+
+- Display-only native integration name GASZU – JK-BMS RS485 Bridge. The
+  MQTT-publishing app retains its existing name and all identifiers. Minor
+  config-entry migration renames an exact previous generated title only;
+  custom titles, options and entry/device/entity IDs are retained.
+- Dashboard heading clarifies the RS485 receiver. No decoder or config changes.
+
 ## 1.1.0
 
 - Native configuration companion for installed HAOS app,

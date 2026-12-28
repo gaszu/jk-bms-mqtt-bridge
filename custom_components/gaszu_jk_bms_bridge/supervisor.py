@@ -5,7 +5,7 @@ Public UI errors are fixed translation keys; do not log raw Supervisor errors.
 """
 import asyncio
 import logging
-from .const import NAME
+from .const import ADDON_NAME
 from .model import supported_addons, bridge_id, ConfigError
 
 _LOGGER = logging.getLogger(__name__)
@@ -30,7 +30,7 @@ def manager(hass, slug):
     if slug not in installed(hass):
         raise ConfigError("addon_not_found")
     from homeassistant.components.hassio import AddonManager
-    return AddonManager(hass, _LOGGER, NAME, slug)
+    return AddonManager(hass, _LOGGER, ADDON_NAME, slug)
 
 async def read_info(hass, slug):
     try:

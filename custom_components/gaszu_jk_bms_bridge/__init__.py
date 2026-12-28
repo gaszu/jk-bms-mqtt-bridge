@@ -2,11 +2,23 @@
 
 from homeassistant.const import Platform
 from homeassistant.exceptions import ConfigEntryNotReady
-from .const import CONF_ADDON, CONF_BRIDGE
+from .const import CONF_ADDON, CONF_BRIDGE, NAME, LEGACY_NAME
 from .model import ConfigError, bridge_id
 from .supervisor import read_info
 
 PLATFORMS = [Platform.SENSOR]
+
+async def async_migrate_entry(hass, entry):
+    """Update only the generated human title; preserve data, IDs and user names."""
+    if entry.version == 1 and entry.minor_version < 2:
+        old_default= f"{LEGACY_NAME} ({entry.data[CONF_BRIDGE]})"
+        changes={"minor_version": 2}
+        if entry.title == old_default:
+            changes["title"]=f"{NAME} ({entry.data[CONF_BRIDGE]})"
+        # Minor schema migration allows a rollback to 1.1.0. No entity or
+        # entry recreation, no Supervisor write, no credentials involved.
+        hass.config_entries.async_update_entry(entry, **changes)
+
 
 async def async_setup_entry(hass, entry):
     try:

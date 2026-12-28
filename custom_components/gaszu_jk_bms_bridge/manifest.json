@@ -1,13 +1,16 @@
 {
   "domain": "gaszu_jk_bms_bridge",
-  "name": "GASZU – JK-BMS MQTT Bridge",
+  "name": "GASZU – JK-BMS RS485 Bridge",
   "config_flow": true,
   "documentation": "https://github.com/gaszu/jk-bms-mqtt-bridge/blob/main/docs/INTEGRATION.md",
   "issue_tracker": "https://github.com/gaszu/jk-bms-mqtt-bridge/issues",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "after_dependencies": ["hassio", "mqtt"],
+  "after_dependencies": [
+    "hassio",
+    "mqtt"
+  ],
   "requirements": [],
   "codeowners": [],
-  "version": "1.1.0"
+  "version": "1.1.1"
 }

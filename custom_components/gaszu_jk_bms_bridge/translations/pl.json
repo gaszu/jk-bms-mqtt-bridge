@@ -1,9 +1,9 @@
 {
-  "title": "GASZU – JK-BMS MQTT Bridge",
+  "title": "GASZU – JK-BMS RS485 Bridge",
   "config": {
     "step": {
       "user": {
-        "title": "Połącz z dodatkiem GASZU",
+        "title": "Połącz mostek RS485 z dodatkiem MQTT",
         "description": "Wybierz istniejący pasywny mostek. Nie zmieniamy konfiguracji ani nie uruchamiamy dodatku.",
         "data": {
           "addon_slug": "Dodatek GASZU"
@@ -56,7 +56,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Ustawienia mostka",
+        "title": "Ustawienia mostka RS485",
         "description": "Dane logowania MQTT pozostają w dodatku. BMS wykrywane są automatycznie; oczekiwana liczba służy wyłącznie diagnostyce (0 = brak oczekiwania). Nie testujemy połączenia TCP, aby nie rozłączać sniffera.",
         "data": {
           "gateway_ip_port": "Bramka RS485/TCP (host:port)",

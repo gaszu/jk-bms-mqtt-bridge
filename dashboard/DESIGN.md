@@ -7,3 +7,5 @@ Style v2 (same as approved EMS): background #091210, diagram #0e241c, node #194b
 Logo GASZU, szmaragdowa zieleń/czerń/złoto, spójna hierarchia typografii i statusów oraz żywe diagramy procesowe. Mobilnie równie czytelne jak na komputerze. Dokładne tokeny EMS: background #091210; surface #0e241c; node #194b38; highlighted node #196347; border #337b5e; text #e0fff3; muted #a6c4be; gold #e7dfc7; numeric reading #b5ed9c; confirmed flow #93e5ad; unconfirmed #739d87; logo gradient #206a5a → #12453e. Problemy mają niezależne kolory ostrzeżeń/błędów, bez fałszywych zer i bez pogorszenia kontrastu. V2 używa tych tokenów, a runtime, topologia i dane pozostają bez zmian. Rollback: zasób v1.js.
 
 Aktualny standard GASZU Royal v1.1 w docs/brand/GASZU-Royal.md.
+
+Nazwa widoku mostka: JK-BMS RS485 Bridge; MQTT oznacza transport danych do HA, nie nazwę fizycznego interfejsu.

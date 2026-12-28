@@ -109,3 +109,14 @@ test('public landing visibly embeds the approved logo and hardware diagram',()=>
     assert.equal(diagram.readUInt32BE(20),570);
     assert.equal(crypto.createHash('sha256').update(diagram).digest('hex'),'61414d1a7a5bd411d713627b6f8fa5a26ffcaf6fe2885fdf79ed357c9bfb6c8c');
 });
+
+test('native integration name is RS485 while the MQTT publishing app retains identity',()=>{
+    const root=path.resolve(__dirname,'..');
+    const manifest=require('../custom_components/gaszu_jk_bms_bridge/manifest.json');
+    assert.equal(manifest.domain,'gaszu_jk_bms_bridge');
+    assert.equal(manifest.name,'GASZU – JK-BMS RS485 Bridge');
+    assert.equal(manifest.version,require('../package.json').version);
+    const app=fs.readFileSync(path.join(root,'config.yaml'),'utf8');
+    assert.ok(app.includes('name: GASZU – JK-BMS MQTT Bridge'));
+    assert.ok(app.includes('slug: jk_bms_passive_mqtt_bridge'));
+});

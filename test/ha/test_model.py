@@ -20,6 +20,8 @@ def raw():
 class PolicyTests(unittest.TestCase):
     def test_select_exact_app(self):
         names=m.ADDON_NAMES
+        self.assertIn("GASZU – JK-BMS MQTT Bridge",names)
+        self.assertIn("GASZU – JK-BMS RS485 Bridge",names)
         items=[{"slug":"12345678_jk_bms_passive_mqtt_bridge","name":next(iter(names))},
                {"slug":"local_jk_bms_passive_mqtt_bridge","name":next(iter(names))},
                {"slug":"12345678_mosquitto","name":next(iter(names))},

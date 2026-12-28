@@ -2,7 +2,7 @@
 
 ![GASZU – JK-BMS MQTT Bridge](../logo.png)
 
-**1.1.0 · Community**
+**1.1.1 · Community**
 
 [English overview](#english-overview) · [Schemat](#architektura) ·
 [Konfiguracja](#konfiguracja) · [Encje](#telemetria-i-encje-mqtt) ·
@@ -303,7 +303,7 @@ global online, żeby stare znaczniki czasu nie wyglądały na świeże po restar
 
 ## Instalacja i migracja HAOS
 
-Opcjonalna [natywna integracja konfiguracji HA](INTEGRATION.md) korzysta z
+Opcjonalna [natywna integracja GASZU – JK-BMS RS485 Bridge](INTEGRATION.md) korzysta z
 istniejącego dodatku i nie zastępuje MQTT Discovery.
 
 Dokumentacja opisuje **plan do wykonania po uzyskaniu zgody**, a nie
