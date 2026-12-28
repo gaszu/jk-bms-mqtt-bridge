@@ -81,6 +81,42 @@ zachowują dotychczasową licencję; nie rościmy praw do protokołu JK-BMS
 lub cudzej pracy. To opis zakresu licencji przyjętego przez projekt,
 nie zewnętrzna opinia prawna.
 
+## Plan niezależnego dekodera / Independent protocol implementation roadmap
+
+1. **Specyfikacja i dowody:** pozyskać od producenta dozwoloną specyfikację
+   RS485-2 dla konkretnych modeli/rewizji i firmware (ramki, granice,
+   kierunki, identyfikacja adresu, długości, sumy kontrolne wraz z zakresem
+   i endian, CRC ACK, typy/offsety/scaling i jednostki). Aktualna
+   [dokumentacja sprzętu](HARDWARE.md) potwierdza złącze i parametry
+   instalacji, ale nie jest niezależnym pełnym opisem danych 308 B.
+2. **Próbki:** upoważnione, pasywne przechwyty z własnych urządzeń, bez
+   wysyłania komend ani zakłócania YamBMS. Powiązać każdą próbkę z modelem,
+   wersją sprzętu i firmware, niezależnym adresem i równoczesnymi odczytami
+   napięcia/prądu/SoC/temperatur/cel. Zebrać DATA, SETUP, ACK, przypadki
+   fragmentacji, wielu adresów, nieprawidłowej sumy i 300/310/308 B.
+   Nie zapisywać publicznie numerów seryjnych, adresów sieci, sekretów ani
+   prywatnych ramek; przed udostępnieniem uzyskać zgodę i anonimizować.
+   W repo obecnie są syntetyczne testy referencyjnego dekodera, nie zestaw
+   niezależnie pozyskanych i zwalidowanych próbek. Nie oznaczamy ich jako
+   niezależnego źródła protokołu.
+3. **Implementacja:** autor nowej warstwy korzysta z dozwolonej specyfikacji
+   i własnych udokumentowanych danych, nie z kodu/diagramów/uporządkowania
+   chronionej ekspresji upstream. Zapisujemy źródła i decyzje per pole,
+   niezależne wektory testowe i historię implementacji; zachowujemy
+   read-only, kontrolę integralności i jednoznacznego adresu. Brak dowodu
+   oznacza pominięcie pola/formatu, a nie odgadywanie.
+4. **Sprawdzenie:** porównanie wyniku z równoczesnymi pomiarami własnych
+   BMS, regresja MQTT/HA (bez niejawnej zmiany ID) i recenzja pochodzenia/
+   zgodności licencyjnej przed jakąkolwiek zmianą licencji. Dopóki brakuje
+   tych dowodów albo zgody posiadacza praw, nowego pełnego MIT nie
+   proklamujemy. Wersje/historyczne źródła PolyForm nadal zachowują notices.
+
+This roadmap identifies missing authoritative wire-format material and
+independently authorized captures; it is not a claim that a clean-room
+replacement already exists. The existing derived decoder remains PolyForm
+until an independent implementation and provenance/compliance review are
+complete, or permission to relicense is obtained.
+
 ## English summary
 
 The specifically enumerated original GASZU configuration companion, Royal
