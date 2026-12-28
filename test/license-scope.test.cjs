@@ -21,7 +21,7 @@ test('original Community notices remain intact and file-level MIT is narrow',()=
     assert.match(text('NOTICE.md'),/Jean-Luc Martinelli/);
     assert.match(text('NOTICE.md'),/f6214023c96432ecdbb22f24d72671a8aa71d858/);
     const allowed=/^(custom_components\/gaszu_jk_bms_bridge\/|dashboard\/|artwork\/|docs\/brand\/)/;
-    const exact=new Set(['icon.png','logo.png','icon.png.license','logo.png.license','test/ha/test_model.py','test/ha/test_ha_api.py','test/dashboard.test.cjs','test/license-scope.test.cjs','docs/LICENSE-SCOPE.md','license-scope.json','experiments/official-modbus/read_exchange.py','experiments/official-modbus/test_read_exchange.py','experiments/official-modbus/README.md','experiments/direct-esp32/components/gaszu_rs485_reader/__init__.py','experiments/direct-esp32/components/gaszu_rs485_reader/freshness.h','experiments/direct-esp32/components/gaszu_rs485_reader/reader.h','experiments/direct-esp32/tests/freshness.cpp']);
+    const exact=new Set(['icon.png','logo.png','icon.png.license','logo.png.license','test/ha/test_model.py','test/ha/test_ha_api.py','test/dashboard.test.cjs','test/license-scope.test.cjs','docs/LICENSE-SCOPE.md','license-scope.json','experiments/official-modbus/read_exchange.py','experiments/official-modbus/test_read_exchange.py','experiments/official-modbus/README.md','experiments/direct-esp32/components/gaszu_rs485_reader/__init__.py','experiments/direct-esp32/components/gaszu_rs485_reader/freshness.h','experiments/direct-esp32/components/gaszu_rs485_reader/reader.h','experiments/direct-esp32/tests/freshness.cpp','experiments/direct-esp32/tests/test_passive_scope.py']);
     const files=scope.explicit_mit_files;
     assert.equal(new Set(files).size,files.length);
     for(const f of files){

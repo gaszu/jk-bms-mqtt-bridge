@@ -10,6 +10,30 @@
 #include <cstdio>
 #include <string>
 namespace esphome::gaszu_rs485_reader {
+/*
+ * FUTURE CONTROL EXTENSION — DESIGN ONLY, COMPILED OUT BY OMISSION.
+ * This RX-only component deliberately does not inherit or instantiate a
+ * command transport, register map or MQTT command subscriber. A future
+ * separate component must implement verified independent RS485-1 or another
+ * separately authorized transport; never turn this RS485-2 sniffer into a
+ * second master while YamBMS owns the bus. The validator rejects TX and
+ * automatic direction control in this component even if comments are removed.
+ *
+ * Proposed integration boundary (pseudocode, not callable C++):
+ *   CommandRequest { pack_identity; field; requested_value; request_id; }
+ *   validate model + hardware + firmware + independent transport ownership
+ *   resolve only manufacturer-documented, approved writable field descriptor
+ *   validate supported units/range and current configuration/read freshness
+ *   show exact old/new value and obtain explicit confirmation and authorization
+ *   execute through dedicated authenticated controller, one operation at a time
+ *   read back the field; report confirmed, rejected, timeout, or uncertain
+ *   on timeout no automatic repeat; reconcile fresh readback before retry
+ *
+ * Implementation belongs in a DIFFERENT component; removing this block or
+ * a YAML comment cannot enable it. No arbitrary raw writes, resets, safety
+ * protection bypass, or MQTT payload-to-register passthrough are permitted.
+ * See CONTROL-FUTURE.md for opt-in/transport and test requirements.
+ */
 class Reader : public Component, public uart::UARTDevice {
  public:
   void set_bridge_id(std::string id){bridge_id_=std::move(id);}

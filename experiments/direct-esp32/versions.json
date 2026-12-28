@@ -10,6 +10,10 @@
       "version": "0.0.1",
       "sha256": "e1a5756d25bcec50edc5c174e63e70d7cfee4fa267756ecaf6e062ab9c1c6847"
     },
+    "CONTROL-FUTURE.md": {
+      "version": "0.0.1",
+      "sha256": "134b8772e343483ba16cb15cc1d080e57571787ae246cf7022f023c24649d973"
+    },
     "LICENSE-MIT.txt": {
       "version": "0.0.1",
       "sha256": "66ec96ee84ce2c7a1e9672dda47abe81678a806ada379ac66d90985db14daa5a"
@@ -20,7 +24,7 @@
     },
     "README.md": {
       "version": "0.0.1",
-      "sha256": "5185c27855bbb154dd3410e4186d9e1ac230f3dc309975e4139fb0df906c0429"
+      "sha256": "4a68cde3e21b1c549bb112a348da48e36db4b73f5284faaf2263f768768bae53"
     },
     "components/gaszu_rs485_reader/__init__.py": {
       "version": "0.0.1",
@@ -32,7 +36,7 @@
     },
     "components/gaszu_rs485_reader/reader.h": {
       "version": "0.0.1",
-      "sha256": "5bbc15dcaa6004c9143b258149c0b61d2b408f4981154547cd9d2f047e4d164e"
+      "sha256": "07f509092de162555a43102d628a12227722fb10ace4b92c1c0665a5216fabc8"
     },
     "components/gaszu_rs485_reader/wire_decoder.h": {
       "version": "0.0.1",
@@ -44,7 +48,7 @@
     },
     "examples/waveshare-native.yaml": {
       "version": "0.0.1",
-      "sha256": "527f31bdad3bb2d98cb88e373170de9d91fb70e597b1d0b4f2c3ac948a1a7ccc"
+      "sha256": "90565d0b7cc67bcb91b16ce32909b8de58d310dbb7bdf88ea268419094895c11"
     },
     "tests/freshness.cpp": {
       "version": "0.0.1",
@@ -69,6 +73,10 @@
     "tests/reader.cpp": {
       "version": "0.0.1",
       "sha256": "781f75268887c326d23f03d09e3ae3708d45776b0fd29142b5b3291c5b18221d"
+    },
+    "tests/test_passive_scope.py": {
+      "version": "0.0.1",
+      "sha256": "d8435775522f2fbfdd52ead2e563db9c9c7861c5d2ce6471f350dc5f6b8bd9dc"
     },
     "tests/wire.cpp": {
       "version": "0.0.1",

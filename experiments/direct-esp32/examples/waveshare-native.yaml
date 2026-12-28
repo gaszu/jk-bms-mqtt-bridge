@@ -68,3 +68,11 @@ gaszu_rs485_reader:
   bridge_id: ${bridge_id}
   discovery_prefix: ${discovery_prefix}
   freshness_ms: ${freshness_ms}
+
+# FUTURE CONTROL ONLY — design placeholder, intentionally not a valid component
+# gaszu_independent_controller:  # does not exist in this firmware
+#   enabled: false
+#   transport: dedicated_rs485_1_or_other_verified_channel
+#   model_profile: separately_verified_manufacturer_profile
+# An independent interface, explicit authorization, field validation and readback
+# are required. Never add TX/flow_control to the passive RS485-2 UART above.

@@ -165,3 +165,7 @@ require separate HA/device pairing during an approved migration; it does not
 change the isolated MQTT bench namespace `gaszu-esp32-bench`. The functional
 firmware previously compiled under its temporary bench node name; the final
 new name was independently validated by ESPHome 2026.12.2 config. No OTA.
+
+Optional future control is a **disabled, commented design only**; see
+[CONTROL-FUTURE.md](CONTROL-FUTURE.md). No command transport or subscription
+is implemented in the current receive-only firmware. No new TX capability.

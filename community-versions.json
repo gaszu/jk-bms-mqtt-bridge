@@ -8,7 +8,7 @@
     },
     ".github/workflows/ci.yml": {
       "version": "1.2.2",
-      "sha256": "7540d11ddbf2adf2646a2385241b2a9db53eb34aa0bb2af76f3121c1dbada3a2"
+      "sha256": "171cb9cdbe794d5075268fbfee5b2dda803a0fa88300be3f49298bedc5bfc2d6"
     },
     ".gitignore": {
       "version": "1.2.2",
@@ -205,6 +205,10 @@
       "version": "1.2.2",
       "sha256": "e1a5756d25bcec50edc5c174e63e70d7cfee4fa267756ecaf6e062ab9c1c6847"
     },
+    "experiments/direct-esp32/CONTROL-FUTURE.md": {
+      "version": "1.2.2",
+      "sha256": "134b8772e343483ba16cb15cc1d080e57571787ae246cf7022f023c24649d973"
+    },
     "experiments/direct-esp32/LICENSE-MIT.txt": {
       "version": "1.2.2",
       "sha256": "66ec96ee84ce2c7a1e9672dda47abe81678a806ada379ac66d90985db14daa5a"
@@ -215,7 +219,7 @@
     },
     "experiments/direct-esp32/README.md": {
       "version": "1.2.2",
-      "sha256": "5185c27855bbb154dd3410e4186d9e1ac230f3dc309975e4139fb0df906c0429"
+      "sha256": "4a68cde3e21b1c549bb112a348da48e36db4b73f5284faaf2263f768768bae53"
     },
     "experiments/direct-esp32/components/gaszu_rs485_reader/__init__.py": {
       "version": "1.2.2",
@@ -227,7 +231,7 @@
     },
     "experiments/direct-esp32/components/gaszu_rs485_reader/reader.h": {
       "version": "1.2.2",
-      "sha256": "5bbc15dcaa6004c9143b258149c0b61d2b408f4981154547cd9d2f047e4d164e"
+      "sha256": "07f509092de162555a43102d628a12227722fb10ace4b92c1c0665a5216fabc8"
     },
     "experiments/direct-esp32/components/gaszu_rs485_reader/wire_decoder.h": {
       "version": "1.2.2",
@@ -239,7 +243,7 @@
     },
     "experiments/direct-esp32/examples/waveshare-native.yaml": {
       "version": "1.2.2",
-      "sha256": "527f31bdad3bb2d98cb88e373170de9d91fb70e597b1d0b4f2c3ac948a1a7ccc"
+      "sha256": "90565d0b7cc67bcb91b16ce32909b8de58d310dbb7bdf88ea268419094895c11"
     },
     "experiments/direct-esp32/tests/freshness.cpp": {
       "version": "1.2.2",
@@ -265,13 +269,17 @@
       "version": "1.2.2",
       "sha256": "781f75268887c326d23f03d09e3ae3708d45776b0fd29142b5b3291c5b18221d"
     },
+    "experiments/direct-esp32/tests/test_passive_scope.py": {
+      "version": "1.2.2",
+      "sha256": "d8435775522f2fbfdd52ead2e563db9c9c7861c5d2ce6471f350dc5f6b8bd9dc"
+    },
     "experiments/direct-esp32/tests/wire.cpp": {
       "version": "1.2.2",
       "sha256": "1949bd2a1b7b5655d79d0431162f51fdadd165923f4b2720ba5c2d3644d1dbfe"
     },
     "experiments/direct-esp32/versions.json": {
       "version": "1.2.2",
-      "sha256": "57301d46477ad235dd23455b25976adc9c280223952728b7dd3c4b656590cf48"
+      "sha256": "252f78fe611e6a8231ab8ae908379cd55cf343a7017565fc243dd89e41777380"
     },
     "experiments/official-modbus/LICENSE": {
       "version": "1.2.2",
@@ -299,7 +307,7 @@
     },
     "license-scope.json": {
       "version": "1.2.2",
-      "sha256": "0bfd343b571b38f42721ac3d1a7309e45c475bbb30941f31d8bbfff75ab33f7a"
+      "sha256": "b80bc3d8d7aa22a4ba8f6c36390ec624db7eb8daaad62809d991b515a224288b"
     },
     "logo.png": {
       "version": "0.1.5-gaszu.1",
@@ -379,7 +387,7 @@
     },
     "test/license-scope.test.cjs": {
       "version": "1.2.2",
-      "sha256": "996df920cd0134db16e0a6979e6ac4cbf7b8a61be743f029ed574356a0b5bffc"
+      "sha256": "6493dd90eba2eca9d1fdb4df700845f5b536d3b9d32af4c04670c256ec4d68d4"
     },
     "test/loopback.test.cjs": {
       "version": "0.1.4-gaszu.1",
