@@ -7,8 +7,8 @@
       "sha256": "5ee1d8829ba187c9c4d8a65ab2b8d4f26117763b12a2c978586b2bbebf274d7d"
     },
     ".github/workflows/ci.yml": {
-      "version": "1.1.0",
-      "sha256": "01834364965e274a119111b6e04fe49beed6f086583ec9ec14033a141cd0321f"
+      "version": "1.2.2",
+      "sha256": "2db8b47b5d5d27c22bba6e9a68fcfa691677c63b17437df14abdb3fb30454242"
     },
     ".gitignore": {
       "version": "1.1.0",
@@ -165,7 +165,7 @@
     },
     "docs/LICENSE-SCOPE.md": {
       "version": "1.2.2",
-      "sha256": "2ef6c6aec1a6b3de6dbf7e3b67463ab66ece7726bf39bf27459c232d6866c3e9"
+      "sha256": "83db966ba5117d5d89e32cd54391bdb68d947d03a014a164312fe0bb218de2a5"
     },
     "docs/TECHNICAL.md": {
       "version": "1.2.2",
@@ -197,6 +197,22 @@
       "version": "0.1.4-gaszu.1",
       "sha256": "7dc631719d5595459d13b7e33fa87aae1d3bdfe84f4195c137d3dfa92d3af020"
     },
+    "experiments/official-modbus/LICENSE": {
+      "version": "1.2.2",
+      "sha256": "66ec96ee84ce2c7a1e9672dda47abe81678a806ada379ac66d90985db14daa5a"
+    },
+    "experiments/official-modbus/README.md": {
+      "version": "1.2.2",
+      "sha256": "97e7810e563b1cbfcc7bb5d17bfcce6181d2d9b2c2c0abff6c9314253d3ff52c"
+    },
+    "experiments/official-modbus/read_exchange.py": {
+      "version": "1.2.2",
+      "sha256": "4b8985c430a0ca832e61a52cf56ac5568f4ad9b8f1242dea4339addef2b76788"
+    },
+    "experiments/official-modbus/test_read_exchange.py": {
+      "version": "1.2.2",
+      "sha256": "25216aa988f1f8dca1fc18091a750e946b19d9a74da2541eb58b333dffc541ba"
+    },
     "icon.png": {
       "version": "0.1.5-gaszu.1",
       "sha256": "03c12f18257d61575f66fd20a4ad0c29c22a5f583e1c46bb9f3f19beb2a9a034"
@@ -207,7 +223,7 @@
     },
     "license-scope.json": {
       "version": "1.2.2",
-      "sha256": "080042f293113a05d0b8233538cb27438d6aaa40cfa03da08867c9bff91ffe65"
+      "sha256": "f4723e6c4daa08f79a5e4a50b0ede6fec9acbcf833d8bb2d98adce97c3ffaf6b"
     },
     "logo.png": {
       "version": "0.1.5-gaszu.1",
@@ -287,7 +303,7 @@
     },
     "test/license-scope.test.cjs": {
       "version": "1.2.2",
-      "sha256": "9e1b05a87fda1a292a9d2603a773213ee63ded1be22efbe40c3a848a30a5211a"
+      "sha256": "191767b411e5efa390999a14d00134a4b58875c582602b4849ff02db0ebd6c5c"
     },
     "test/loopback.test.cjs": {
       "version": "0.1.4-gaszu.1",

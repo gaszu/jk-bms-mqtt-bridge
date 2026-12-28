@@ -23,6 +23,7 @@ jobs:
       - run: npm run verify
       - run: npm test
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test/ha -p test_model.py -v
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s experiments/official-modbus -p "test_*.py" -v
   build:
     needs: regression
     runs-on: ubuntu-latest

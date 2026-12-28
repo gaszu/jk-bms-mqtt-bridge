@@ -18,6 +18,7 @@ Noncommercial 1.0.0.**
 - Wyłącznie własne testy `test/ha/test_model.py`, `test/ha/test_ha_api.py`
   `test/dashboard.test.cjs` i nowy `test/license-scope.test.cjs` oraz ten
   dokument i manifest zakresu: [MIT](../LICENSES/MIT.txt).
+- Jedynie w tej eksperymentalnej gałęzi: [offline Modbus prototype](../experiments/official-modbus/README.md), własna implementacja standardowego odczytu bez powiązania z runtime.
 
 Dokładny, maszynowo czytelny wykaz **konkretnych plików** znajduje się
 w [license-scope.json](../license-scope.json). Nie ma domyślnej licencji MIT
